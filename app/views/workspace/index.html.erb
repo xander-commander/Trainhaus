@@ -1,0 +1,16 @@
+<h1>Workspace</h1>
+<!-- This is the title shown at the top of the page -->
+
+<p>Welcome, <%= current_user.email %></p>
+<!-- current_user is provided by Devise.
+     It represents the logged-in user.
+     .email shows their email address. -->
+
+<p>This will become the main interface shell.</p>
+
+<br>
+
+<%= button_to "Logout", destroy_user_session_path, method: :delete %>
+<!-- Creates a logout link.
+     Devise requires DELETE method to log out.
+     Rails handles this automatically. -->
