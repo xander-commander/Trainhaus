@@ -1,14 +1,23 @@
-<div class="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-  <div class="w-full max-w-md">
-    <div class="bg-white shadow-xl rounded-2xl p-8">
+<div class="relative min-h-screen flex items-center justify-center px-4 bg-[#070b17] overflow-hidden">
+
+  <!-- Energy Core -->
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,255,255,0.12),transparent_60%)]"></div>
+
+  <!-- Grid -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,255,255,0.05)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
+
+  <div class="relative w-full max-w-md">
+
+    <div class="bg-white/5 backdrop-blur-2xl border border-cyan-400/30 rounded-2xl shadow-[0_0_40px_rgba(0,255,255,0.15)] p-10">
 
       <!-- Brand -->
-      <div class="text-center mb-8">
-        <h1 class="font-orbitron text-5xl font-semi-bold tracking-wide text-gray-900">
-          TrainHaus
+      <div class="text-center mb-10">
+        <h1 class="font-orbitron text-5xl font-semibold tracking-wider uppercase text-cyan-300 drop-shadow-[0_0_10px_rgba(0,255,255,0.6)]">
+          TRAINHAUS
         </h1>
-        <p class="text-sm text-gray-500 mt-2">
-          Member Login
+        <div class="mt-4 mx-auto h-px w-24 bg-cyan-400/40"></div>
+        <p class="text-xs tracking-widest text-cyan-400/70 mt-4 uppercase">
+          Authentication Node
         </p>
       </div>
 
@@ -20,48 +29,49 @@
 
         <div>
           <%= f.label :email,
-                class: "block text-sm font-medium text-gray-700 mb-1" %>
+                class: "block text-xs tracking-widest text-cyan-300/70 mb-2 uppercase" %>
           <%= f.email_field :email,
                 autofocus: true,
                 autocomplete: "email",
-                class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:outline-none" %>
+                class: "w-full px-4 py-3 bg-black/30 text-cyan-200 border border-cyan-400/40 rounded-lg focus:ring-2 focus:ring-cyan-400 focus:outline-none placeholder-cyan-500/40" %>
         </div>
 
         <div>
           <%= f.label :password,
-                class: "block text-sm font-medium text-gray-700 mb-1" %>
+                class: "block text-xs tracking-widest text-cyan-300/70 mb-2 uppercase" %>
           <%= f.password_field :password,
                 autocomplete: "current-password",
-                class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:outline-none" %>
+                class: "w-full px-4 py-3 bg-black/30 text-cyan-200 border border-cyan-400/40 rounded-lg focus:ring-2 focus:ring-cyan-400 focus:outline-none placeholder-cyan-500/40" %>
         </div>
 
         <% if devise_mapping.rememberable? %>
-          <div class="flex items-center justify-between text-sm text-gray-500">
+          <div class="flex items-center justify-between text-xs tracking-widest text-cyan-400/60 uppercase">
+
             <div class="flex items-center space-x-2">
               <%= f.check_box :remember_me,
-                    class: "h-4 w-4 text-black border-gray-300 rounded focus:ring-black" %>
-              <%= f.label :remember_me %>
+                    class: "h-4 w-4 bg-black/30 border border-cyan-400/40 rounded focus:ring-cyan-400" %>
+              <%= f.label :remember_me, class: "text-cyan-300/70" %>
             </div>
 
-            <%= link_to "Forgot password?",
+            <%= link_to "Recovery",
                   new_password_path(resource_name),
-                  class: "hover:underline" %>
+                  class: "text-cyan-300 hover:text-white transition" %>
           </div>
         <% end %>
 
         <div>
-          <%= f.submit "Login",
-                class: "w-full bg-black text-white py-2 rounded-lg font-semibold hover:bg-gray-800 transition duration-200" %>
+          <%= f.submit "AUTHENTICATE",
+                class: "w-full bg-cyan-500 text-black py-3 rounded-lg font-semibold tracking-widest shadow-[0_0_20px_rgba(0,255,255,0.5)] hover:bg-cyan-400 transition duration-200" %>
         </div>
 
       <% end %>
 
       <!-- Divider -->
-      <div class="mt-8 border-t pt-6 text-center text-sm text-gray-500">
-        Don’t have an account?
-        <%= link_to "Apply",
+      <div class="mt-10 border-t border-cyan-400/20 pt-6 text-center text-xs tracking-widest text-cyan-400/70 uppercase">
+        New Operator?
+        <%= link_to "Initialize Access",
               new_registration_path(resource_name),
-              class: "font-medium text-black hover:underline ml-1" %>
+              class: "text-cyan-300 hover:text-white ml-2 transition" %>
       </div>
 
     </div>
