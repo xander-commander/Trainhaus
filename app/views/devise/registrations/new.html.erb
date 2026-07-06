@@ -1,26 +1,24 @@
-<div class="relative min-h-screen flex items-center justify-center px-4 bg-[#070b17] overflow-hidden">
+<div class="min-h-screen bg-[#fffae6] flex items-center justify-center px-6">
 
-  <!-- Energy Core Glow -->
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,255,255,0.15),transparent_60%)]"></div>
+  <div class="w-full max-w-md">
 
-  <!-- Subtle Grid -->
-  <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,255,255,0.05)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
+    <!-- Brand -->
+    <div class="text-center mb-12">
+      <h1 class="font-orbitron text-5xl tracking-wide text-black">
+        TRAINHAUS
+      </h1>
+      <p class="mt-4 text-sm font-semibold text-black/60">
+        Apply to the program
+      </p>
+    </div>
 
-  <div class="relative w-full max-w-md">
+    <!-- Card -->
+    <div class="bg-white rounded-2xl shadow-xl p-10 border-2 border-black">
 
-    <div class="bg-white/5 backdrop-blur-2xl border border-cyan-400/30 rounded-2xl shadow-[0_0_40px_rgba(0,255,255,0.2)] p-10">
+      <h2 class="text-2xl font-bold text-black mb-8">
+        Start your application
+      </h2>
 
-      <!-- Brand -->
-      <div class="text-center mb-10">
-        <h1 class="font-orbitron text-5xl font-semibold tracking-wider uppercase text-cyan-300 drop-shadow-[0_0_10px_rgba(0,255,255,0.6)]">
-          TRAINHAUS
-        </h1>
-        <p class="text-xs tracking-widest text-cyan-400/70 mt-4 uppercase">
-          Access Node Initialization
-        </p>
-      </div>
-
-      <!-- Form -->
       <%= form_for(resource,
             as: resource_name,
             url: registration_path(resource_name),
@@ -28,53 +26,55 @@
 
         <%= render "devise/shared/error_messages", resource: resource %>
 
+        <!-- Email -->
         <div>
-          <%= f.label :email,
-                class: "block text-xs tracking-widest text-cyan-300/70 mb-2 uppercase" %>
+          <%= f.label :email, "Email",
+                class: "block text-sm font-bold text-black mb-2" %>
+
           <%= f.email_field :email,
                 autofocus: true,
                 autocomplete: "email",
-                class: "w-full px-4 py-3 bg-black/30 text-cyan-200 border border-cyan-400/40 rounded-lg focus:ring-2 focus:ring-cyan-400 focus:outline-none placeholder-cyan-500/40" %>
+                class: "w-full px-4 py-3 border-2 border-black rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-black transition" %>
         </div>
 
+        <!-- Password -->
         <div>
-          <%= f.label :password,
-                class: "block text-xs tracking-widest text-cyan-300/70 mb-2 uppercase" %>
-
-          <% if @minimum_password_length %>
-            <p class="text-xs text-cyan-500/60 mb-2 tracking-wider">
-              <%= @minimum_password_length %> characters required
-            </p>
-          <% end %>
+          <%= f.label :password, "Password",
+                class: "block text-sm font-bold text-black mb-2" %>
 
           <%= f.password_field :password,
                 autocomplete: "new-password",
-                class: "w-full px-4 py-3 bg-black/30 text-cyan-200 border border-cyan-400/40 rounded-lg focus:ring-2 focus:ring-cyan-400 focus:outline-none placeholder-cyan-500/40" %>
+                class: "w-full px-4 py-3 border-2 border-black rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-black transition" %>
         </div>
 
+        <!-- Confirmation -->
         <div>
-          <%= f.label :password_confirmation,
-                class: "block text-xs tracking-widest text-cyan-300/70 mb-2 uppercase" %>
+          <%= f.label :password_confirmation, "Confirm password",
+                class: "block text-sm font-bold text-black mb-2" %>
+
           <%= f.password_field :password_confirmation,
                 autocomplete: "new-password",
-                class: "w-full px-4 py-3 bg-black/30 text-cyan-200 border border-cyan-400/40 rounded-lg focus:ring-2 focus:ring-cyan-400 focus:outline-none placeholder-cyan-500/40" %>
+                class: "w-full px-4 py-3 border-2 border-black rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-black transition" %>
         </div>
 
-        <div>
-          <%= f.submit "INITIATE",
-                class: "w-full bg-cyan-500 text-black py-3 rounded-lg font-semibold tracking-widest shadow-[0_0_20px_rgba(0,255,255,0.6)] hover:bg-cyan-400 transition duration-200" %>
+        <!-- Submit -->
+        <div class="pt-4">
+          <%= f.submit "Submit",
+                class: "w-full bg-black text-white py-4 rounded-xl font-orbitron tracking-wider hover:scale-[1.02] active:scale-[0.98] transition transform duration-150" %>
         </div>
 
       <% end %>
 
-      <!-- Divider -->
-      <div class="mt-10 border-t border-cyan-400/20 pt-6 text-center text-xs tracking-widest text-cyan-400/70 uppercase">
-        Existing Operator?
-        <%= link_to "Authenticate",
-              new_session_path(resource_name),
-              class: "text-cyan-300 hover:text-white ml-2" %>
-      </div>
-
     </div>
+
+    <!-- Footer -->
+    <div class="mt-8 text-center text-sm text-black/60">
+      Already training?
+      <%= link_to "Login",
+            new_session_path(resource_name),
+            class: "font-bold text-black underline ml-1" %>
+    </div>
+
   </div>
+
 </div>
