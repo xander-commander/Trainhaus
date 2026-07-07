@@ -1,18 +1,31 @@
 Rails.application.routes.draw do
+  get "home/index"
+  # When someone visits "/", Rails sends the request
+  # to HomeController -< index action.
   
   # Defines the root path route ("/") 
-  root "workspace#index"
+  root "home#index"
 
+  get "workspace", to: "workspace#index"
+  # When someone visits "/workspace", Rails sends the
+  # request to WorkspaceController -> index action. 
+  
+  # Generates all authentication routes using Devise.
   devise_for :users, path: '', path_names: {
     sign_in: 'login',
+    # Changes defaut /users/sign_in to /login.
     sign_out: 'logout',
+    # Changes default /users/sign_out to /logout.
     sign_up: 'apply'
+    # Changes default /users/sign_up to /apply.
   }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
+  # Creates a health-check endpoint at /up
+  # used by uptime monitors or load balancers.
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
