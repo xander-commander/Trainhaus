@@ -8,63 +8,108 @@
   <!-- Ambient glow -->
   <div class="absolute left-1/2 top-[10%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-300/10 blur-[90px]"></div>
 
-  <div class="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6">
+  <div class="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 sm:px-6">
     <!-- Top bar -->
-    <header class="flex items-center justify-between py-7 backdrop-blur-sm">
-      <%= link_to root_path, class: "flex items-center gap-4" do %>
+    <header class="flex flex-wrap items-center justify-between gap-4 py-5 backdrop-blur-sm sm:flex-nowrap sm:py-7">
+      <%= link_to root_path, class: "flex items-center gap-3 sm:gap-4" do %>
+        <span class="sr-only">TrainHaus home</span>
+
         <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-300/30 bg-white/5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_24px_rgba(0,255,255,0.10)] sm:h-14 sm:w-14">
-          <svg viewBox="0 0 24 24" class="h-6 w-6 text-white sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 18L12 5l7 13" />
-            <path d="M8.5 13h7" />
-          </svg>
+          <div class="flex items-center justify-center -mt-0.5">
+            <svg
+              viewBox="0 0 19 14"
+              class="h-7 w-9 rounded-[2px] shadow-sm sm:h-8 sm:w-11"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg">
+              <rect width="19" height="14" rx="1.2" fill="#B22234"/>
+              <path d="M0 2h19M0 4h19M0 6h19M0 8h19M0 10h19M0 12h19" stroke="#fff" stroke-width="1"/>
+              <rect width="8" height="7.6" rx="0.8" fill="#3C3B6E"/>
+              <g fill="#fff">
+                <circle cx="1.2" cy="1.2" r=".28"/>
+                <circle cx="2.6" cy="1.2" r=".28"/>
+                <circle cx="4" cy="1.2" r=".28"/>
+                <circle cx="5.4" cy="1.2" r=".28"/>
+                <circle cx="6.8" cy="1.2" r=".28"/>
+
+                <circle cx="1.9" cy="2.2" r=".28"/>
+                <circle cx="3.3" cy="2.2" r=".28"/>
+                <circle cx="4.7" cy="2.2" r=".28"/>
+                <circle cx="6.1" cy="2.2" r=".28"/>
+
+                <circle cx="1.2" cy="3.2" r=".28"/>
+                <circle cx="2.6" cy="3.2" r=".28"/>
+                <circle cx="4" cy="3.2" r=".28"/>
+                <circle cx="5.4" cy="3.2" r=".28"/>
+                <circle cx="6.8" cy="3.2" r=".28"/>
+
+                <circle cx="1.9" cy="4.2" r=".28"/>
+                <circle cx="3.3" cy="4.2" r=".28"/>
+                <circle cx="4.7" cy="4.2" r=".28"/>
+                <circle cx="6.1" cy="4.2" r=".28"/>
+
+                <circle cx="1.2" cy="5.2" r=".28"/>
+                <circle cx="2.6" cy="5.2" r=".28"/>
+                <circle cx="4" cy="5.2" r=".28"/>
+                <circle cx="5.4" cy="5.2" r=".28"/>
+                <circle cx="6.8" cy="5.2" r=".28"/>
+
+                <circle cx="1.9" cy="6.2" r=".28"/>
+                <circle cx="3.3" cy="6.2" r=".28"/>
+                <circle cx="4.7" cy="6.2" r=".28"/>
+                <circle cx="6.1" cy="6.2" r=".28"/>
+              </g>
+            </svg>
+          </div>
         </div>
 
         <div>
-          <div class="font-orbitron text-2xl font-extrabold tracking-[0.22em] text-white sm:text-3xl">
+          <div class="font-orbitron text-xl font-extrabold tracking-[0.18em] text-white sm:text-3xl">
             TRAINHAUS
           </div>
-          <div class="mt-1 text-xs uppercase tracking-[0.32em] text-white/40 sm:text-sm">
+          <div class="mt-1 text-[11px] uppercase tracking-[0.28em] text-white/40 sm:text-sm sm:tracking-[0.32em]">
             Build proof of work
           </div>
         </div>
       <% end %>
 
       <nav class="flex items-center gap-3">
-        <%= link_to "Sign in",
+        <%= link_to "Login",
               new_user_session_path,
-              class: "inline-flex min-h-[50px] items-center justify-center rounded-2xl border border-white/12 bg-white/5 px-6 text-base font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/8" %>
+              aria: { label: "Login to TrainHaus" },
+              class: "inline-flex min-h-[44px] items-center justify-center rounded-2xl border border-white/12 bg-white/5 px-4 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/8 sm:min-h-[50px] sm:px-6 sm:text-base" %>
 
         <%= link_to "Apply",
               new_user_registration_path,
-              class: "inline-flex min-h-[50px] items-center justify-center rounded-2xl border border-cyan-300/35 bg-cyan-300/10 px-6 text-base font-semibold text-cyan-200 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white" %>
+              class: "inline-flex min-h-[44px] items-center justify-center rounded-2xl border border-cyan-300/35 bg-cyan-300/10 px-4 text-sm font-semibold text-cyan-200 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white sm:min-h-[50px] sm:px-6 sm:text-base" %>
       </nav>
     </header>
 
     <!-- Hero -->
-    <main class="flex flex-1 items-center py-12 lg:py-20">
-      <div class="grid w-full items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
+    <main class="flex flex-1 items-center py-10 sm:py-12 lg:py-20">
+      <div class="grid w-full items-center gap-10 sm:gap-12 lg:grid-cols-[1.08fr_0.92fr]">
         <section>
-          <div class="mb-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.34em] text-cyan-300/70">
-            <span class="h-px w-12 bg-cyan-300/40"></span>
+          <div class="mb-6 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-300/70 sm:text-xs sm:tracking-[0.34em]">
+            <span class="h-px w-10 bg-cyan-300/40 sm:w-12"></span>
             Simulated work experience
           </div>
 
-          <h1 class="max-w-[13ch] font-orbitron text-6xl uppercase leading-[0.92] tracking-[0.03em] text-white sm:text-7xl lg:text-8xl">
+          <h1 class="max-w-[10ch] font-orbitron text-[2.8rem] uppercase leading-[0.92] tracking-[0.03em] text-white sm:max-w-[13ch] sm:text-6xl lg:text-7xl">
             Simulated Work Experience for Software Engineers
           </h1>
 
-          <p class="mt-6 max-w-3xl text-lg leading-9 text-white/70 sm:text-xl">
+          <p class="mt-6 max-w-3xl text-base leading-8 text-white/70 sm:text-xl sm:leading-9">
             TrainHaus helps students, job seekers, laid-off professionals, freelancers, and people between roles build credible recent experience in a realistic software engineering environment.
           </p>
 
-          <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <%= link_to "Apply to the program",
                   new_user_registration_path,
-                  class: "inline-flex min-h-[56px] items-center justify-center rounded-2xl border border-cyan-300/35 bg-cyan-300/10 px-7 text-base font-semibold text-cyan-200 transition duration-200 hover:scale-[1.01] hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white active:scale-[0.99]" %>
+                  class: "inline-flex min-h-[56px] w-full items-center justify-center rounded-2xl border border-cyan-300/35 bg-cyan-300/10 px-7 text-base font-semibold text-cyan-200 transition duration-200 hover:scale-[1.01] hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white active:scale-[0.99] sm:w-auto" %>
 
-            <%= link_to "Sign in to continue",
+            <%= link_to "Login to continue",
                   new_user_session_path,
-                  class: "inline-flex min-h-[56px] items-center justify-center rounded-2xl border border-white/12 bg-white/5 px-7 text-base font-semibold text-white transition duration-200 hover:scale-[1.01] hover:border-white/25 hover:bg-white/8 active:scale-[0.99]" %>
+                  aria: { label: "Login to continue to TrainHaus" },
+                  class: "inline-flex min-h-[56px] w-full items-center justify-center rounded-2xl border border-white/12 bg-transparent px-7 text-base font-semibold text-white/90 transition duration-200 hover:scale-[1.01] hover:border-white/25 hover:bg-white/5 hover:text-white active:scale-[0.99] sm:w-auto" %>
           </div>
 
           <div class="mt-8 rounded-3xl border border-cyan-300/15 bg-cyan-300/5 p-6">
@@ -73,7 +118,7 @@
             </p>
           </div>
 
-          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-base text-white/40">
+          <div class="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm text-white/40 sm:text-base">
             <span class="before:mr-2 before:text-cyan-300/70 before:content-['•']">Students</span>
             <span class="before:mr-2 before:text-cyan-300/70 before:content-['•']">Job seekers</span>
             <span class="before:mr-2 before:text-cyan-300/70 before:content-['•']">Between roles</span>
@@ -86,12 +131,12 @@
         <aside class="relative">
           <div class="absolute -inset-px rounded-[30px] bg-gradient-to-br from-cyan-300/25 via-white/5 to-sky-300/20 blur-md"></div>
 
-          <div class="relative overflow-hidden rounded-[30px] border border-white/12 bg-white/[0.07] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.55)] backdrop-blur-2xl md:p-9">
-            <div class="text-xs uppercase tracking-[0.34em] text-cyan-300/70">
+          <div class="relative overflow-hidden rounded-[30px] border border-white/12 bg-white/[0.07] p-6 shadow-[0_20px_80px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:p-8 md:p-9">
+            <div class="text-[11px] uppercase tracking-[0.3em] text-cyan-300/70 sm:text-xs sm:tracking-[0.34em]">
               Program overview
             </div>
 
-            <h2 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
               Realistic, structured, and resume-backed
             </h2>
 
@@ -131,11 +176,12 @@
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
               <%= link_to "Apply now",
                     new_user_registration_path,
-                    class: "inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-cyan-300/35 bg-cyan-300/10 px-6 text-base font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white" %>
+                    class: "inline-flex min-h-[52px] w-full items-center justify-center rounded-2xl border border-cyan-300/35 bg-cyan-300/10 px-6 text-base font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white sm:w-auto" %>
 
-              <%= link_to "Sign in",
+              <%= link_to "Login",
                     new_user_session_path,
-                    class: "inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-white/12 bg-white/5 px-6 text-base font-semibold text-white transition duration-200 hover:border-white/25 hover:bg-white/8" %>
+                    aria: { label: "Login to TrainHaus" },
+                    class: "inline-flex min-h-[52px] w-full items-center justify-center rounded-2xl border border-white/12 bg-white/5 px-6 text-base font-semibold text-white transition duration-200 hover:border-white/25 hover:bg-white/8 sm:w-auto" %>
             </div>
           </div>
         </aside>
@@ -144,12 +190,12 @@
 
     <!-- Lower section -->
     <section class="grid gap-5 pb-12 lg:grid-cols-[1.1fr_0.9fr]">
-      <div class="rounded-[28px] border border-white/10 bg-white/5 p-7">
-        <div class="text-xs uppercase tracking-[0.34em] text-cyan-300/70">
+      <div class="rounded-[28px] border border-white/10 bg-white/5 p-6 sm:p-7">
+        <div class="text-[11px] uppercase tracking-[0.3em] text-cyan-300/70 sm:text-xs sm:tracking-[0.34em]">
           Why TrainHaus
         </div>
 
-        <h2 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+        <h2 class="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
           Build credible recent experience
         </h2>
 
@@ -201,12 +247,12 @@
       </div>
 
       <div class="space-y-5">
-        <div class="rounded-[28px] border border-white/10 bg-white/5 p-7">
-          <div class="text-xs uppercase tracking-[0.34em] text-cyan-300/70">
+        <div class="rounded-[28px] border border-white/10 bg-white/5 p-6 sm:p-7">
+          <div class="text-[11px] uppercase tracking-[0.3em] text-cyan-300/70 sm:text-xs sm:tracking-[0.34em]">
             Who can apply
           </div>
 
-          <h2 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          <h2 class="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
             Eligibility requirements
           </h2>
 
@@ -230,11 +276,11 @@
               </li>
               <li class="flex gap-3">
                 <span class="mt-3 h-2 w-2 shrink-0 rounded-full bg-cyan-300"></span>
-                <span>Your major or field of study is STEM-related.</span>
+                <span><strong>Your major or field of study is STEM-related.</strong></span>
               </li>
               <li class="flex gap-3">
                 <span class="mt-3 h-2 w-2 shrink-0 rounded-full bg-cyan-300"></span>
-                <span>Your degree level is Bachelor's, Master's, or PhD.</span>
+                <span>You are pursuing or have completed a Bachelor's, Master's, or PhD.</span>
               </li>
               <li class="flex gap-3">
                 <span class="mt-3 h-2 w-2 shrink-0 rounded-full bg-cyan-300"></span>
@@ -242,14 +288,14 @@
               </li>
               <li class="flex gap-3">
                 <span class="mt-3 h-2 w-2 shrink-0 rounded-full bg-cyan-300"></span>
-                <span>Your GPA is 3.3 or higher.</span>
+                <span><strong>Your GPA is 3.3 or higher.</strong></span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div class="rounded-[28px] border border-cyan-300/15 bg-cyan-300/5 p-7">
-          <div class="text-xs uppercase tracking-[0.34em] text-cyan-300/70">
+        <div class="rounded-[28px] border border-cyan-300/15 bg-cyan-300/5 p-6 sm:p-7">
+          <div class="text-[11px] uppercase tracking-[0.3em] text-cyan-300/70 sm:text-xs sm:tracking-[0.34em]">
             Apply
           </div>
 
@@ -264,11 +310,12 @@
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
             <%= link_to "Apply now",
                   new_user_registration_path,
-                  class: "inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-cyan-300/35 bg-cyan-300/10 px-6 text-base font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white" %>
+                  class: "inline-flex min-h-[52px] w-full items-center justify-center rounded-2xl border border-cyan-300/35 bg-cyan-300/10 px-6 text-base font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white sm:w-auto" %>
 
-            <%= link_to "Sign in",
+            <%= link_to "Login",
                   new_user_session_path,
-                  class: "inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-white/12 bg-white/5 px-6 text-base font-semibold text-white transition duration-200 hover:border-white/25 hover:bg-white/8" %>
+                  aria: { label: "Login to TrainHaus" },
+                  class: "inline-flex min-h-[52px] w-full items-center justify-center rounded-2xl border border-white/12 bg-white/5 px-6 text-base font-semibold text-white transition duration-200 hover:border-white/25 hover:bg-white/8 sm:w-auto" %>
           </div>
         </div>
       </div>

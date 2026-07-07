@@ -5,6 +5,10 @@ Rails.application.routes.draw do
   
   # Defines the root path route ("/") 
   root "home#index"
+  
+ # get "/favicon.ico", to: redirect("/icon.svg")
+# If the browser requests /favicon.ico,
+# redirect it to /icon.svg instead.
 
   get "workspace", to: "workspace#index"
   # When someone visits "/workspace", Rails sends the
