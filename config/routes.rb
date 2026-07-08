@@ -10,10 +10,6 @@ Rails.application.routes.draw do
 # If the browser requests /favicon.ico,
 # redirect it to /icon.svg instead.
 
-  get "workspace", to: "workspace#index"
-  # When someone visits "/workspace", Rails sends the
-  # request to WorkspaceController -> index action. 
-  
   # Generates all authentication routes using Devise.
   devise_for :users, path: '', path_names: {
     sign_in: 'login',
@@ -23,6 +19,17 @@ Rails.application.routes.draw do
     sign_up: 'apply'
     # Changes default /users/sign_up to /apply.
   }
+
+  resources :projects, only: [:index, :show] do
+    # Creates routes for listing & viewing master projects.  
+    
+    post :start, on: :member
+    # Adds POST /projects/:id/start to begin (clone) project for user
+  end
+
+  resources :workspaces, only: [:show]
+  # Creates route for viewing a user's cloned project workspace.
+   
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
