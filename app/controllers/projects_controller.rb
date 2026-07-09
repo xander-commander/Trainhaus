@@ -7,7 +7,8 @@ class ProjectsController < ApplicationController
   end
 
   def show
-    @project = Projects.all
+    @project = Project.find(params[:id])
+    # Finds one project using the id from the URL.
   end
 
   def start
