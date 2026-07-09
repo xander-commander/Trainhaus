@@ -3,4 +3,27 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
+  
+  enum :role, { user: 0, admin: 1 }
+  # First argument is the attribue name (:role)
+  # Second argument is the hash of values
+  # This tells Rails:
+  # 0 means normal user
+  # 1 means admin
+  # It also gives helpful methods like:
+  # user.admin? -> returns true if the user is an admin
+  
+  before_create :assign_first_user_as_admin
+  # Runs before a new user is saved.
+  
+  private
+  # Methods below this line are only used inside this model.
+  # They cannot be called from outside the class.
+
+  def assign_first_user_as_admin
+    self.role = :admin if User.none?
+    # If there are no users in the database yet,
+    # make this new user an admin..
+  end
+
 end
