@@ -3,6 +3,7 @@ class ProjectsController < ApplicationController
 
   def index
     @projects = Project.all
+    # Queries the database and returns an array of Project objects.
   end
 
   def show
