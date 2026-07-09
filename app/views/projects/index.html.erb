@@ -1,17 +1,100 @@
-<h1>Projects</h1>
+<div class="relative min-h-screen overflow-hidden bg-[#05070b]">
 
-<ul>
-  <% @projects.each do |project| %>
-    <li>
-      <strong><%= project.title %></strong>
-    </li>
-    
-  <% end %>
-end  
-</ul>
+  <!-- Atmosphere -->
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,255,255,0.08),transparent_30%),radial-gradient(circle_at_85%_20%,rgba(125,211,252,0.10),transparent_28%),linear-gradient(180deg,#05070b_0%,#0b1020_100%)]"></div>
 
-<%= button_to "Logout", destroy_user_session_path, method: :delete %>
-<!-- Creates a logout link.    
-     Devise requires DELETE method to log out.
-     Rails handles this automatically. --> 
+  <!-- Grid overlay -->
+  <div class="pointer-events-none absolute inset-0 opacity-[0.05] bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:72px_72px]"></div>
 
+  <!-- Ambient glow -->
+  <div class="pointer-events-none absolute left-1/2 top-[10%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-300/10 blur-[120px]"></div>
+
+  <div class="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 py-10">
+
+    <!-- Top Navigation -->
+    <header class="flex items-center justify-between py-6">
+
+      <!-- Logo (same as home page) -->
+      <%= link_to root_path, class: "flex items-center gap-4" do %>
+
+        <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-300/30 bg-white/5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_24px_rgba(0,255,255,0.10)]">
+          <svg
+            viewBox="0 0 19 14"
+            class="h-7 w-9 rounded-[2px] shadow-sm"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect width="19" height="14" rx="1.2" fill="#B22234"/>
+            <path d="M0 2h19M0 4h19M0 6h19M0 8h19M0 10h19M0 12h19" stroke="#fff" stroke-width="1"/>
+            <rect width="8" height="7.6" rx="0.8" fill="#3C3B6E"/>
+          </svg>
+        </div>
+
+        <div>
+          <div class="font-orbitron text-2xl font-extrabold tracking-[0.18em] text-white">
+            TRAINHAUS
+          </div>
+          <div class="text-[11px] uppercase tracking-[0.28em] text-white/40">
+            Build proof of work
+          </div>
+        </div>
+
+      <% end %>
+
+      <!-- Logout -->
+      <%= button_to "Logout",
+            destroy_user_session_path,
+            method: :delete,
+            class: "inline-flex items-center rounded-2xl border border-white/12 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:border-white/25 hover:bg-white/8" %>
+
+    </header>
+
+    <!-- Page Header -->
+    <div class="mt-12 mb-12">
+
+      <h1 class="font-orbitron text-4xl sm:text-5xl tracking-[0.08em] text-white">
+        Projects
+      </h1>
+
+      <p class="mt-4 max-w-2xl text-white/60 text-lg leading-8">
+        Select a project to begin building proof of execution inside the TrainHaus environment.
+      </p>
+
+    </div>
+
+    <!-- Projects Grid -->
+    <% if @projects.any? %>
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+        <% @projects.each do |project| %>
+          <div class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] p-7 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-white/[0.09]">
+
+            <!-- Hover glow -->
+            <div class="absolute -inset-px rounded-3xl bg-gradient-to-br from-cyan-300/20 via-white/5 to-sky-300/20 opacity-0 blur-md transition duration-300 group-hover:opacity-100"></div>
+
+            <div class="relative z-10">
+              <h3 class="text-xl font-semibold text-white group-hover:text-cyan-200 transition">
+                <%= link_to project.title, project_path(project) %>
+              </h3>
+
+              <p class="mt-4 text-sm leading-7 text-white/60">
+                <%= project.description %>
+              </p>
+
+              <div class="mt-6">
+                <%= link_to "View Project",
+                      project_path(project),
+                      class: "inline-flex items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+      </div>
+    <% else %>
+      <div class="rounded-3xl border border-white/10 bg-white/[0.05] p-12 text-center text-white/50">
+        No projects available yet.
+      </div>
+    <% end %>
+
+  </div>
+</div>
