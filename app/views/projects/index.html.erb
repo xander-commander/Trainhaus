@@ -9,3 +9,9 @@
   <% end %>
 end  
 </ul>
+
+<%= button_to "Logout", destroy_user_session_path, method: :delete %>
+<!-- Creates a logout link.    
+     Devise requires DELETE method to log out.
+     Rails handles this automatically. --> 
+
