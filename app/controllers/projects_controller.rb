@@ -11,7 +11,7 @@ class ProjectsController < ApplicationController
   #
   # Rails automatically connects these routes to methods
   # inside this class based on namming conventions.
-  
+
   before_action :authenticate_user!
   # "before_action is a Rails hook.
   # A hook is a point where Rails runs your code
@@ -23,9 +23,9 @@ class ProjectsController < ApplicationController
   #
   # If a user is not logged in, Rails will redirect them
   # to the login page automatically.
-   
-  before_action :set_project, only: [:show]
-  
+
+  before_action :set_project, only: [ :show ]
+
   # This tells Rails:
   # "Before running the show action, run set_project first."
   #
@@ -38,17 +38,17 @@ class ProjectsController < ApplicationController
   #
   # Also, this method only runs for :show
   # (not for index, new, or create).
- 
-  before_action :require_admin, only: [:new, :create]
+
+  before_action :require_admin, only: [ :new, :create ]
   # This runs require_admin BEFORE the new and create actions.
   #
   # It acts as authorization logic (role-based access control).
   # Only admin users are allowed to create projects.
-  
+
   def index
     # Handles Get /projects.
     # Retrieve all projects and display them.
-  
+
     @projects = Project.all
     # Project is an ActiveRecord model (database table).
     #
@@ -81,9 +81,9 @@ class ProjectsController < ApplicationController
 
   def new
     # Handles Get /projects/new
-   
+
     # It prepares the form used to create a new project.
-     
+
     @project = Project.new
     # This creates a new Project object in memory.
     #
@@ -101,14 +101,14 @@ class ProjectsController < ApplicationController
     # It receives form submission data and attemps to save
     # a new project.
     #
-    
+
     @project = Project.new(project_params)
     # This builds new Project object using only permitted
     # parameters.
     #
     # project_params is defined below and filters incoming
     # form data for security.
-    
+
     if @project.save
       # .save attempts to:
       # 1. Validate the data
@@ -116,7 +116,7 @@ class ProjectsController < ApplicationController
       #
       # It returns true if successful,
       # false if validation fails.
-      
+
       redirect_to @project, notice: "Project created successfully."
       # If save succeeds:
       # Redirect the browser to the project's show page.
@@ -125,10 +125,10 @@ class ProjectsController < ApplicationController
       # /projects/:id
       #
       # notice adds a flash message that displays on the next page.
-    
+
     else
       # If validation fails:
-      
+
       render :new, status: :unprocessable_entity
       # Re-render the new form.
       #
@@ -140,12 +140,12 @@ class ProjectsController < ApplicationController
   end
 
   private
-  # Everything below this line is private.
-  #
-  # Private methods cannot be accessed directly via a URL.
-  #
-  # They're internal helper methods used by this controller.
- 
+    # Everything below this line is private.
+    #
+    # Private methods cannot be accessed directly via a URL.
+    #
+    # They're internal helper methods used by this controller.
+
     def set_project
       # This method loads a project from the database
       # using the ID provided in the URL.
@@ -176,7 +176,7 @@ class ProjectsController < ApplicationController
       #   Ensures parameters are nested under "project".
       #
       # permit(:title, :description)
-      #   Only allows these two fields to be saved.     
+      #   Only allows these two fields to be saved.
     end
 
     def require_admin
@@ -189,32 +189,12 @@ class ProjectsController < ApplicationController
         #
         # &. is the safe navigation operator.
         # It prevents errors if current_user is nil.
-        
+
         redirect_to projects_path, alert: "Not authorized."
         # If the user is not an admin:
         # Redirect them back to /projects.
         #
-        # alert creates a flash message that appears once.  
-     end
+        # alert creates a flash message that appears once.
+      end
   end
 end
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
