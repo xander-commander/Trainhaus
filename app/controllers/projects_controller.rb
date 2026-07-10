@@ -1,5 +1,7 @@
 class ProjectsController < ApplicationController
   before_action :authenticate_user!
+  # Runs before every action in this controller.
+  # Ensures user must be logged in (Devise method).
 
   def index
     @projects = Project.all

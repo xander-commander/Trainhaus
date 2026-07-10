@@ -16,6 +16,10 @@ class User < ApplicationRecord
   before_create :assign_first_user_as_admin
   # Runs before a new user is saved.
 
+  def admin?
+    role.to_s == "admin"
+  end  
+
   private
   # Methods below this line are only used inside this model.
   # They cannot be called from outside the class.
