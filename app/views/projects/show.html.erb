@@ -1,0 +1,71 @@
+<div class="relative min-h-screen overflow-hidden bg-[#05070b] text-white">
+  <!-- Atmosphere -->
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,255,255,0.10),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(108,92,231,0.14),transparent_28%),linear-gradient(180deg,#05070b_0%,#0b1020_100%)]"></div>
+
+  <!-- Grid overlay -->
+  <div class="absolute inset-0 opacity-[0.08] bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:72px_72px]"></div>
+
+  <!-- Glow -->
+  <div class="absolute left-1/2 top-[20%] h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-cyan-400/10 blur-3xl"></div>
+
+  <div class="relative z-10 flex min-h-screen items-center justify-center px-6 py-12">
+    <div class="w-full max-w-4xl">
+
+      <!-- Glass Card -->
+      <div class="relative">
+        <div class="absolute -inset-px rounded-[30px] bg-gradient-to-br from-cyan-300/30 via-white/5 to-indigo-400/20 blur-md"></div>
+
+        <div class="relative rounded-[30px] border border-white/12 bg-white/[0.07] p-10 shadow-[0_20px_80px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
+
+          <!-- Header -->
+          <div class="mb-8">
+            <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-300/70">
+              Project module
+            </p>
+
+            <h1 class="font-orbitron text-4xl tracking-wide text-white">
+              <%= @project.title %>
+            </h1>
+          </div>
+
+          <!-- Divider -->
+          <div class="mb-8 h-px w-full bg-gradient-to-r from-cyan-300/40 via-white/10 to-transparent"></div>
+
+          <!-- Description -->
+          <div class="space-y-4">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-white/40">
+              Description
+            </p>
+
+            <p class="leading-7 text-white/75">
+              <%= @project.description.presence || "No description provided." %>
+            </p>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="mt-12 flex items-center justify-between border-t border-white/10 pt-6">
+
+            <%= link_to "← Back to projects",
+                  projects_path,
+                  class: "font-mono text-xs uppercase tracking-[0.22em] text-cyan-300 transition hover:text-white" %>
+
+            <div class="flex gap-4">
+              <%= link_to "Edit",
+                    edit_project_path(@project),
+                    class: "rounded-xl border border-white/10 bg-white/5 px-5 py-2 text-sm text-white/70 transition hover:border-cyan-300/60 hover:text-white" %>
+
+              <%= link_to "Delete",
+                    @project,
+                    method: :delete,
+                    data: { confirm: "Are you sure?" },
+                    class: "rounded-xl border border-red-400/30 bg-red-500/10 px-5 py-2 text-sm text-red-300 transition hover:bg-red-500/20 hover:text-white" %>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

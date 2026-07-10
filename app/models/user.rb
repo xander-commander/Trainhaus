@@ -18,7 +18,7 @@ class User < ApplicationRecord
 
   def admin?
     role.to_s == "admin"
-  end  
+  end
 
   private
   # Methods below this line are only used inside this model.

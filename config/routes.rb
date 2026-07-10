@@ -21,10 +21,10 @@ Rails.application.routes.draw do
   }
 
   resources :projects do
-  # Creates all standard REST routes:
-  # index, show, new, create, edit, update, destroy
-  # explicit way below
-  # resources :projects, only: [:index, :show, :new, :create, :edit, :update, :destroy]
+    # Creates all standard REST routes:
+    # index, show, new, create, edit, update, destroy
+    # explicit way below
+    # resources :projects, only: [:index, :show, :new, :create, :edit, :update, :destroy]
 
     post :start, on: :member
     # Adds POST /projects/:id/start to begin (clone) project for user
