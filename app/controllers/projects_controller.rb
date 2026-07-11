@@ -24,7 +24,7 @@ class ProjectsController < ApplicationController
   # If a user is not logged in, Rails will redirect them
   # to the login page automatically.
 
-  before_action :set_project, only: [:show, :edit, :update, :destroy]
+  before_action :set_project, only: [ :show, :edit, :update, :destroy ]
 
   # This tells Rails:
   # "Before running the show action, run set_project first."
@@ -171,24 +171,24 @@ class ProjectsController < ApplicationController
     #
     # set_project has already loaded the correct record
     # into @project before this method runs.
-    
+
     if @project.update(project_params)
-    # .update does two things internally:
-    #
-    # 1. Assigns the new attributes
-    # 2. Calls .save automatically
-    #
-    # So this:
-    #   @project.update(...)
-    #
-    # is equivalent to:
-    #   @project.assign_attributes(...)
-    #   @project.save
-    #
-    # It returns true if:
-    # - Validations pass
-    # - The database update succeeds
-    
+      # .update does two things internally:
+      #
+      # 1. Assigns the new attributes
+      # 2. Calls .save automatically
+      #
+      # So this:
+      #   @project.update(...)
+      #
+      # is equivalent to:
+      #   @project.assign_attributes(...)
+      #   @project.save
+      #
+      # It returns true if:
+      # - Validations pass
+      # - The database update succeeds
+
       redirect_to @project, notice: "Project updated successfully."
       #
       # If successful:
@@ -198,7 +198,7 @@ class ProjectsController < ApplicationController
       # Post -> Redirect -> Get
       #
       # Prevents duplicate form submissions if the user refreshes.
-   
+
     else
       # If validation fails:
       #
@@ -207,7 +207,7 @@ class ProjectsController < ApplicationController
       # @project now contains:
       # - The invalid submitted values
       # - Validation error messages
-      
+
       render :edit, status: :unprocessable_entity
       #
       # Re-render the edit form.
@@ -229,7 +229,7 @@ class ProjectsController < ApplicationController
     # It permanently removes a project from the database.
     #
     # set_project already loaded @project before this runs.
-    
+
     @project.destroy
     # .destroy:
     # - Deletes the row from the database.
@@ -239,13 +239,13 @@ class ProjectsController < ApplicationController
     #
     #   This action is irreversible unless soft delete is
     #   implemented.
-    
+
     redirect_to projects_path, notice: "Project terminated successfully."
     #
     # After deletion, redirect back the project index.
   end
 
-  
+
 
   private
     # Everything below this line is private.
