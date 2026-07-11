@@ -24,7 +24,7 @@ class ProjectsController < ApplicationController
   # If a user is not logged in, Rails will redirect them
   # to the login page automatically.
 
-  before_action :set_project, only: [ :show ]
+  before_action :set_project, only: [ :show, :edit, :update, :destroy ]
 
   # This tells Rails:
   # "Before running the show action, run set_project first."
@@ -39,7 +39,7 @@ class ProjectsController < ApplicationController
   # Also, this method only runs for :show
   # (not for index, new, or create).
 
-  before_action :require_admin, only: [ :new, :create ]
+  before_action :require_admin, only: [ :new, :create, :destroy ]
   # This runs require_admin BEFORE the new and create actions.
   #
   # It acts as authorization logic (role-based access control).
@@ -138,6 +138,114 @@ class ProjectsController < ApplicationController
       # "Request understood, but invalid data."
     end
   end
+
+  def edit
+    # This method handles:
+    #   GET /projects/:id/edit
+    #
+    # Example:
+    #   /projects/5/edit
+    #
+    # Purpose:
+    # Display a form that allows updating an existing project.
+    #
+    # The project isn't fetched here because set_project already
+    # ran before this method.
+    #
+    # That means @project is already loaded from the database.
+    #
+    # Rails will automatically render:
+    # app/views/projects/edit.html.erb
+    #
+    # The form in that view will bind to @project,
+    # pre-filling existing values into the form fields.
+    #
+  end
+
+  def update
+    # This method handles:
+    #   Patch /projects/:id
+    #
+    # It receives updated form data and attempts
+    # to modify an existing project in the database.
+    #
+    # set_project has already loaded the correct record
+    # into @project before this method runs.
+
+    if @project.update(project_params)
+      # .update does two things internally:
+      #
+      # 1. Assigns the new attributes
+      # 2. Calls .save automatically
+      #
+      # So this:
+      #   @project.update(...)
+      #
+      # is equivalent to:
+      #   @project.assign_attributes(...)
+      #   @project.save
+      #
+      # It returns true if:
+      # - Validations pass
+      # - The database update succeeds
+
+      redirect_to @project, notice: "Project updated successfully."
+      #
+      # If successful:
+      # Redirect to the project's show page.
+      #
+      # This creates a clean PRG pattern:
+      # Post -> Redirect -> Get
+      #
+      # Prevents duplicate form submissions if the user refreshes.
+
+    else
+      # If validation fails:
+      #
+      # The project was NOT uploaded in the database.
+      #
+      # @project now contains:
+      # - The invalid submitted values
+      # - Validation error messages
+
+      render :edit, status: :unprocessable_entity
+      #
+      # Re-render the edit form.
+      #
+      # Important:
+      # Render is used, (not redirect) so that:
+      # - The error messages remain attached to the @project
+      # - The user's input is preserved.
+      #
+      # Status 422 indicates:
+      # "The request was well-formed, but contained invalid data."
+    end
+  end
+
+  def destroy
+    # This method handles:
+    #   DELETE /projects/:id
+    #
+    # It permanently removes a project from the database.
+    #
+    # set_project already loaded @project before this runs.
+
+    @project.destroy
+    # .destroy:
+    # - Deletes the row from the database.
+    # - Runs callbacks (if any exist)
+    #   like before_destroy and after_destroy methods defined
+    #   in the model before and after deleting the record.
+    #
+    #   This action is irreversible unless soft delete is
+    #   implemented.
+
+    redirect_to projects_path, notice: "Project terminated successfully."
+    #
+    # After deletion, redirect back the project index.
+  end
+
+
 
   private
     # Everything below this line is private.
