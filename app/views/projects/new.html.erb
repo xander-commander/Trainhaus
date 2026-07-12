@@ -1,118 +1,85 @@
 <div class="relative min-h-screen overflow-hidden bg-[#05070b] text-white">
+
   <!-- Atmosphere -->
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,255,255,0.10),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(108,92,231,0.14),transparent_28%),linear-gradient(180deg,#05070b_0%,#0b1020_100%)]"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,255,255,0.08),transparent_30%),linear-gradient(180deg,#05070b_0%,#0b1020_100%)]"></div>
 
-  <!-- Grid overlay -->
-  <div class="absolute inset-0 opacity-[0.08] bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:72px_72px]"></div>
+  <!-- Subtle Grid -->
+  <div class="absolute inset-0 opacity-[0.05] bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:72px_72px]"></div>
 
-  <!-- Glow -->
-  <div class="absolute left-1/2 top-[18%] h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-cyan-400/10 blur-3xl"></div>
+  <div class="relative z-10 px-6 py-16">
+    <div class="mx-auto w-full max-w-4xl">
 
-  <div class="relative z-10 flex min-h-screen items-center justify-center px-6 py-12">
-    <div class="w-full max-w-5xl">
-      <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-
-        <!-- Left Side Branding -->
-        <div class="hidden lg:block">
-          <p class="mb-4 font-mono text-[11px] uppercase tracking-[0.35em] text-cyan-300/70">
-            Project interface / 02
+      <!-- Top Header -->
+      <div class="mb-12 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.3em] text-cyan-300/70">
+            Create Project
           </p>
-
-          <h1 class="font-orbitron text-6xl tracking-[0.16em] text-white">
-            NEW PROJECT
+          <h1 class="mt-2 text-3xl font-semibold text-white">
+            Initialize New Module
           </h1>
-
-          <p class="mt-6 max-w-md text-sm leading-7 text-white/55">
-            Initialize a new operational unit inside the Trainhaus system.
-            Configure identity, scope, and deployment parameters below.
-          </p>
-
-          <div class="mt-10 flex items-center gap-4 text-xs text-white/35">
-            <span class="h-px w-16 bg-cyan-300/40"></span>
-            <span class="font-mono uppercase tracking-[0.24em]">
-              Internal build protocol
-            </span>
-          </div>
         </div>
 
-        <!-- Form Panel -->
-        <div class="relative">
-          <div class="absolute -inset-px rounded-[30px] bg-gradient-to-br from-cyan-300/30 via-white/5 to-indigo-400/20 blur-md"></div>
-
-          <div class="relative rounded-[30px] border border-white/12 bg-white/[0.07] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.55)] backdrop-blur-2xl md:p-10">
-
-            <div class="mb-8">
-              <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-300/70">
-                Secure build module
-              </p>
-
-              <h2 class="text-3xl font-semibold tracking-tight text-white">
-                Create project
-              </h2>
-            </div>
-
-            <%= form_with model: @project, class: "space-y-6" do |f| %>
-
-              <% if @project.errors.any? %>
-                <div class="rounded-xl border border-red-400/30 bg-red-500/10 p-4 text-sm text-red-200">
-                  <p class="mb-2 font-mono uppercase tracking-wide">Validation errors:</p>
-                  <ul class="list-disc space-y-1 pl-5">
-                    <% @project.errors.full_messages.each do |message| %>
-                      <li><%= message %></li>
-                    <% end %>
-                  </ul>
-                </div>
-              <% end %>
-
-              <!-- Title -->
-              <div>
-                <%= f.label :title,
-                      class: "mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-white/55" %>
-
-                <%= f.text_field :title,
-                      class: "w-full rounded-2xl border border-white/10 bg-black/25 px-4 py-3.5 text-white placeholder-white/20 shadow-inner shadow-black/30 outline-none transition duration-200 focus:border-cyan-300/60 focus:bg-black/35 focus:ring-4 focus:ring-cyan-400/10" %>
-              </div>
-
-              <!-- Description -->
-              <div>
-                <%= f.label :description,
-                      class: "mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-white/55" %>
-
-                <%= f.text_area :description,
-                      rows: 4,
-                      class: "w-full rounded-2xl border border-white/10 bg-black/25 px-4 py-3.5 text-white placeholder-white/20 shadow-inner shadow-black/30 outline-none transition duration-200 focus:border-cyan-300/60 focus:bg-black/35 focus:ring-4 focus:ring-cyan-400/10" %>
-              </div>
-
-              <!-- Requirements -->
-              <div>
-                <%= f.label :requirements,
-                      class: "mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-white/55" %>
-
-                <%= f.text_area :requirements,
-                      rows: 4,
-                      class: "w-full rounded-2xl border border-white/10 bg-black/25 px-4 py-3.5 text-white placeholder-white/20 shadow-inner shadow-black/30 outline-none transition duration-200 focus:border-cyan-300/60 focus:bg-black/35 focus:ring-4 focus:ring-cyan-400/10" %>
-              </div>       
-
-              <!-- Submit -->
-              <div class="pt-4">
-                <%= f.submit "Initialize Project",
-                      class: "w-full rounded-2xl border border-cyan-300/35 bg-cyan-300/10 py-4 font-orbitron text-sm uppercase tracking-[0.28em] text-cyan-200 transition duration-200 hover:scale-[1.01] hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white active:scale-[0.99]" %>
-              </div>
-
-            <% end %>
-
-            <!-- Footer -->
-            <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-5 text-sm text-white/45">
-              <span>Abort initialization?</span>
-              <%= link_to "Return to projects",
-                    projects_path,
-                    class: "font-mono text-xs uppercase tracking-[0.22em] text-cyan-300 transition hover:text-white" %>
-            </div>
-
-          </div>
-        </div>
-
+        <%= link_to "Cancel",
+              projects_path,
+              class: "rounded-xl border border-white/10 px-5 py-2 text-sm text-white/60 transition hover:border-white/30 hover:text-white" %>
       </div>
+
+      <!-- Glass Form Card -->
+      <div class="relative">
+        <div class="absolute -inset-px rounded-3xl bg-gradient-to-br from-cyan-300/20 via-white/5 to-indigo-400/20 blur-md"></div>
+
+        <div class="relative rounded-3xl border border-white/10 bg-white/[0.06] p-10 backdrop-blur-2xl">
+
+          <%= form_with model: @project, local: true do |f| %>
+
+            <!-- Title -->
+            <div class="mb-8">
+              <%= f.label :title,
+                    class: "block mb-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40" %>
+
+              <%= f.text_field :title,
+                    placeholder: "Give a good title...",
+                    class: "w-full rounded-xl border border-white/10 bg-[#0f1629]/80 px-5 py-4 text-white text-lg focus:border-cyan-300/60 focus:outline-none focus:ring-1 focus:ring-cyan-300/40 transition" %>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-8">
+              <%= f.label :description,
+                    class: "block mb-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40" %>
+
+              <%= f.text_area :description,
+                    rows: 6,
+                    placeholder: "Describe the goal and scope of this project...",
+                    class: "w-full rounded-xl border border-white/10 bg-[#0f1629]/80 px-5 py-4 text-white leading-relaxed focus:border-cyan-300/60 focus:outline-none focus:ring-1 focus:ring-cyan-300/40 transition" %>
+            </div>
+
+            <!-- Requirements -->
+            <div class="mb-10">
+              <%= f.label :requirements,
+                    class: "block mb-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40" %>
+
+              <%= f.text_area :requirements,
+                    rows: 10,
+                    placeholder: "Enter one requirement per line...",
+                    class: "w-full rounded-xl border border-white/10 bg-[#0f1629]/80 px-5 py-4 text-white leading-relaxed focus:border-cyan-300/60 focus:outline-none focus:ring-1 focus:ring-cyan-300/40 transition" %>
+
+              <p class="mt-3 text-xs text-white/30">
+                Each line will render as a bullet point on the project page.
+              </p>
+            </div>
+
+            <!-- Submit -->
+            <div class="flex justify-end">
+              <%= f.submit "Create Project",
+                    class: "rounded-xl border border-cyan-300/40 bg-cyan-300/10 px-8 py-3 font-mono text-xs uppercase tracking-[0.3em] text-cyan-200 transition hover:bg-cyan-300/20 hover:text-white active:scale-[0.98]" %>
+            </div>
+
+          <% end %>
+
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
