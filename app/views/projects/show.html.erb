@@ -42,6 +42,22 @@
             </p>
           </div>
 
+          </br>
+
+          <!-- Divider -->
+          <div class="mb-8 h-px w-full bg-gradient-to-r from-cyan-300/40 via-white/10 to-transparent"></div>
+    
+          <!-- Requirements -->
+          <div class="space-y-4">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-white/40">
+              Requirements
+            </p>
+
+            <p class="leading-7 text-white/75">
+              <%= @project.requirements.presence || "No description provided." %>
+            </p>
+          </div>
+
           <!-- Footer Actions -->
           <div class="mt-12 flex items-center justify-between border-t border-white/10 pt-6">
 

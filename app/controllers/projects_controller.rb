@@ -245,8 +245,6 @@ class ProjectsController < ApplicationController
     # After deletion, redirect back the project index.
   end
 
-
-
   private
     # Everything below this line is private.
     #
@@ -279,7 +277,7 @@ class ProjectsController < ApplicationController
       #   admin: true
       #   created_at: some_fake_time
 
-      params.require(:project).permit(:title, :description)
+      params.require(:project).permit(:title, :description, :requirements)
       # require(:project)
       #   Ensures parameters are nested under "project".
       #

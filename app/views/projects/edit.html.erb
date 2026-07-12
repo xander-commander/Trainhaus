@@ -85,6 +85,16 @@
                       class: "w-full rounded-2xl border border-white/10 bg-black/25 px-4 py-3.5 text-white placeholder-white/20 shadow-inner shadow-black/30 outline-none transition duration-200 focus:border-cyan-300/60 focus:bg-black/35 focus:ring-4 focus:ring-cyan-400/10" %>
               </div>
 
+              <!-- Requirements -->
+              <div>
+                <%= f.label :requirements,
+                      class: "mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-white/55" %>
+
+                <%= f.text_area :requirements,
+                      rows: 4,
+                      class: "w-full rounded-2xl border border-white/10 bg-black/25 px-4 py-3.5 text-white placeholder-white/20 shadow-inner shadow-black/30 outline-none transition duration-200 focus:border-cyan-300/60 focus:bg-black/35 focus:ring-4 focus:ring-cyan-400/10" %>
+              </div>
+
               <!-- Submit -->
               <div class="pt-4">
                 <%= f.submit "Commit Changes",
