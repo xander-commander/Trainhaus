@@ -42,7 +42,7 @@
             </p>
           </div>
 
-          </br>
+          <br>
 
           <!-- Divider -->
           <div class="mb-8 h-px w-full bg-gradient-to-r from-cyan-300/40 via-white/10 to-transparent"></div>
@@ -53,9 +53,21 @@
               Requirements
             </p>
 
-            <p class="leading-7 text-white/75">
-              <%= @project.requirements.presence || "No description provided." %>
-            </p>
+            <% if @project.requirements.present? %>
+              <ul class="mt-4 space-y-3 text-white/75">
+                <% @project.requirements.split("\n").each do |req| %>
+                  <% next if req.strip.blank? %>
+                  <li class="flex gap-3 leading-7">
+                    <span class="mt-2 h-2 w-2 rounded-full bg-cyan-300"></span>
+                    <span><%= req.strip %></span>
+                  </li>
+                <% end %>
+              </ul>
+            <% else %>
+              <p class="leading-7 text-white/50">
+                No requirements provided.
+              </p>
+            <% end %>
           </div>
 
           <!-- Footer Actions -->
@@ -86,13 +98,12 @@
     </div>
   </div>
 
-  <!-- ✅ Custom Delete Modal -->
+  <!-- Delete Modal -->
   <div id="delete-modal"
        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/70 backdrop-blur-md">
 
     <div class="relative w-full max-w-md">
 
-      <!-- Glow Border -->
       <div class="absolute -inset-px rounded-[28px] bg-gradient-to-br from-red-400/40 via-white/5 to-transparent blur-md"></div>
 
       <div class="relative rounded-[28px] border border-white/10 bg-[#0b1020]/90 p-8 shadow-[0_20px_80px_rgba(0,0,0,0.7)] backdrop-blur-2xl">
@@ -112,14 +123,12 @@
 
         <div class="flex justify-end gap-4">
 
-          <!-- Cancel -->
           <button type="button"
             onclick="document.getElementById('delete-modal').classList.add('hidden')"
             class="text-sm text-white/50 transition hover:text-white">
             Cancel
           </button>
 
-          <!-- Confirm Delete -->
           <%= button_to "Confirm Delete",
                 project_path(@project),
                 method: :delete,

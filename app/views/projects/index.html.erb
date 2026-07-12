@@ -11,10 +11,10 @@
 
   <div class="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 py-10">
 
-    <!-- Top Navigation -->
-    <header class="flex items-center justify-between py-6">
+    <!-- ✅ Responsive Header -->
+    <header class="flex flex-col gap-6 py-6 sm:flex-row sm:items-center sm:justify-between">
 
-      <%# Logo links to homepage %>
+      <!-- Logo -->
       <%= link_to root_path, class: "flex items-center gap-4" do %>
         <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-300/30 bg-white/5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_24px_rgba(0,255,255,0.10)]">
           <svg viewBox="0 0 19 14" class="h-7 w-9 rounded-[2px] shadow-sm" xmlns="http://www.w3.org/2000/svg">
@@ -34,29 +34,25 @@
         </div>
       <% end %>
 
-      <div class="flex items-center gap-4">
+      <!-- Action Buttons -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
 
-        <%# Show Create Project only if admin %>
         <% if current_user&.admin? %>
           <%= link_to "Create Project",
                 new_project_path,
-                class: "inline-flex items-center rounded-2xl border border-cyan-300/40 bg-cyan-300/15 px-5 py-2.5 text-sm font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200 hover:bg-cyan-300/25 hover:text-white" %>
+                class: "w-full sm:w-auto text-center rounded-2xl border border-cyan-300/40 bg-cyan-300/15 px-5 py-2.5 text-sm font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200 hover:bg-cyan-300/25 hover:text-white" %>
         <% end %>
 
-        <%# Logout button %>
         <%= button_to "Logout",
               destroy_user_session_path,
               method: :delete,
-              class: "inline-flex items-center rounded-2xl border border-white/12 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:border-white/25 hover:bg-white/8" %>
+              class: "w-full sm:w-auto rounded-2xl border border-white/12 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:border-white/25 hover:bg-white/8" %>
 
       </div>
-
     </header>
 
     <!-- Page Header -->
     <div class="mt-12 mb-12">
-
-      <!-- Reduced one size -->
       <h1 class="font-orbitron text-4xl sm:text-5xl tracking-[0.08em] text-white">
         Projects
       </h1>
@@ -64,35 +60,35 @@
       <p class="mt-4 max-w-2xl text-white/60 text-lg leading-8">
         Select a project to begin building proof of execution inside the TrainHaus environment.
       </p>
-
     </div>
 
-    <%# If projects exist %>
     <% if @projects.any? %>
 
       <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
 
-        <%# Loop projects %>
         <% @projects.each do |project| %>
 
           <div class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] p-7 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-white/[0.09]">
 
             <div class="absolute -inset-px rounded-3xl bg-gradient-to-br from-cyan-300/20 via-white/5 to-sky-300/20 opacity-0 blur-md transition duration-300 group-hover:opacity-100"></div>
 
-            <div class="relative z-10">
-              <h3 class="text-xl font-semibold text-white group-hover:text-cyan-200 transition">
+            <!-- ✅ Flex layout for equal height -->
+            <div class="relative z-10 flex flex-col h-full">
+
+              <h3 class="text-xl font-semibold text-white group-hover:text-cyan-200 transition line-clamp-2 leading-snug">
                 <%= link_to project.title, project_path(project) %>
               </h3>
 
-              <p class="mt-4 text-sm leading-7 text-white/60">
+              <p class="mt-4 text-sm leading-7 text-white/60 line-clamp-4">
                 <%= project.description %>
               </p>
 
-              <div class="mt-6">
+              <div class="mt-auto pt-6">
                 <%= link_to "View Project",
                       project_path(project),
                       class: "inline-flex items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white" %>
               </div>
+
             </div>
 
           </div>
