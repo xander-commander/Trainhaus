@@ -20,7 +20,7 @@
           <!-- Header -->
           <div class="mb-8">
             <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-300/70">
-              Project module
+            Project module
             </p>
 
             <h1 class="font-orbitron text-4xl tracking-wide text-white">
@@ -34,11 +34,11 @@
           <!-- Description -->
           <div class="space-y-4">
             <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-white/40">
-              Description
+            Description
             </p>
 
             <p class="leading-7 text-white/75">
-              <%= @project.description.presence || "No description provided." %>
+            <%= @project.description.presence || "No description provided." %>
             </p>
           </div>
 
@@ -46,27 +46,27 @@
 
           <!-- Divider -->
           <div class="mb-8 h-px w-full bg-gradient-to-r from-cyan-300/40 via-white/10 to-transparent"></div>
-    
+
           <!-- Requirements -->
           <div class="space-y-4">
             <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-white/40">
-              Requirements
+            Requirements
             </p>
 
             <% if @project.requirements.present? %>
-              <ul class="mt-4 space-y-3 text-white/75">
-                <% @project.requirements.split("\n").each do |req| %>
-                  <% next if req.strip.blank? %>
-                  <li class="flex gap-3 leading-7">
-                    <span class="mt-2 h-2 w-2 rounded-full bg-cyan-300"></span>
-                    <span><%= req.strip %></span>
-                  </li>
-                <% end %>
-              </ul>
+            <ul class="mt-4 space-y-3 text-white/75">
+              <% @project.requirements.split("\n").each do |req| %>
+              <% next if req.strip.blank? %>
+              <li class="flex gap-3 leading-7">
+                <span class="mt-2 h-2 w-2 rounded-full bg-cyan-300"></span>
+                <span><%= req.strip %></span>
+              </li>
+              <% end %>
+            </ul>
             <% else %>
-              <p class="leading-7 text-white/50">
-                No requirements provided.
-              </p>
+            <p class="leading-7 text-white/50">
+            No requirements provided.
+            </p>
             <% end %>
           </div>
 
@@ -74,21 +74,21 @@
           <div class="mt-12 flex items-center justify-between border-t border-white/10 pt-6">
 
             <%= link_to "← Back to projects",
-                  projects_path,
-                  class: "font-mono text-xs uppercase tracking-[0.22em] text-cyan-300 transition hover:text-white" %>
+               projects_path,
+               class: "font-mono text-xs uppercase tracking-[0.22em] text-cyan-300 transition hover:text-white" %>
 
-            <div class="flex gap-4">
-              <%= link_to "Edit",
+               <div class="flex gap-4">
+                 <%= link_to "Edit",
                     edit_project_path(@project),
                     class: "rounded-xl border border-white/10 bg-white/5 px-5 py-2 text-sm text-white/70 transition hover:border-cyan-300/60 hover:text-white" %>
 
-              <!-- Custom Delete Trigger -->
-              <button type="button"
-                onclick="document.getElementById('delete-modal').classList.remove('hidden')"
-                class="rounded-xl border border-red-400/30 bg-red-500/10 px-5 py-2 text-sm text-red-300 transition hover:bg-red-500/20 hover:text-white">
-                Delete
-              </button>
-            </div>
+                    <!-- Delete Trigger -->
+                    <button type="button"
+                            onclick="document.getElementById('delete-modal').classList.remove('hidden')"
+                            class="rounded-xl border border-red-400/30 bg-red-500/10 px-5 py-2 text-sm text-red-300 transition hover:bg-red-500/20 hover:text-white">
+                      Delete
+                    </button>
+               </div>
 
           </div>
 
@@ -98,7 +98,7 @@
     </div>
   </div>
 
-  <!-- Delete Modal -->
+  <!-- ✅ Typed Delete Modal -->
   <div id="delete-modal"
        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/70 backdrop-blur-md">
 
@@ -109,35 +109,80 @@
       <div class="relative rounded-[28px] border border-white/10 bg-[#0b1020]/90 p-8 shadow-[0_20px_80px_rgba(0,0,0,0.7)] backdrop-blur-2xl">
 
         <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-red-300/70">
-          Confirm termination
+        Confirm termination
         </p>
 
         <h3 class="mb-4 text-xl font-semibold text-white">
           Permanently delete this project?
         </h3>
 
-        <p class="mb-8 text-sm text-white/60 leading-relaxed">
-          This action will remove the project from the system.
-          This cannot be undone.
+        <p class="mb-6 text-sm text-white/60 leading-relaxed">
+        This action cannot be undone.
+        <br><br>
+        Please type
+        <span class="font-semibold text-red-400"><%= @project.title %></span>
+        to confirm.
         </p>
+
+        <input
+            id="delete-confirm-input"
+            type="text"
+            placeholder="Type project name"
+            class="mb-8 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-white focus:border-red-400 focus:outline-none transition" />
 
         <div class="flex justify-end gap-4">
 
           <button type="button"
-            onclick="document.getElementById('delete-modal').classList.add('hidden')"
-            class="text-sm text-white/50 transition hover:text-white">
+                  onclick="closeDeleteModal()"
+                  class="text-sm text-white/50 transition hover:text-white">
             Cancel
           </button>
 
           <%= button_to "Confirm Delete",
-                project_path(@project),
-                method: :delete,
-                form_class: "inline",
-                class: "rounded-xl border border-red-400/40 bg-red-500/20 px-4 py-2 text-sm text-red-200 transition hover:bg-red-500/30 hover:text-white active:scale-[0.98]" %>
+                  project_path(@project),
+                  method: :delete,
+                  form_class: "inline",
+                  id: "confirm-delete-button",
+                  disabled: true,
+                  class: "rounded-xl border border-red-400/40 bg-red-500/20 px-4 py-2 text-sm text-red-200 opacity-50 cursor-not-allowed transition" %>
 
         </div>
 
       </div>
     </div>
   </div>
+
+  <script>
+    document.addEventListener("turbo:load", function () {
+      const expectedName = "<%= j @project.title %>";
+      const input = document.getElementById("delete-confirm-input");
+      const button = document.getElementById("confirm-delete-button");
+      const modal = document.getElementById("delete-modal");
+
+      if (!input || !button) return;
+
+      function normalize(str) {
+        return str.trim().replace(/\s+/g, " ");
+      }
+
+      function toggleDeleteButton() {
+        if (normalize(input.value) === normalize(expectedName)) {
+          button.disabled = false;
+          button.classList.remove("opacity-50", "cursor-not-allowed");
+        } else {
+          button.disabled = true;
+          button.classList.add("opacity-50", "cursor-not-allowed");
+        }
+      }
+
+      window.closeDeleteModal = function () {
+        modal.classList.add("hidden");
+        input.value = "";
+        toggleDeleteButton();
+      };
+
+      input.addEventListener("input", toggleDeleteButton);
+    });
+  </script>
+
 </div>
