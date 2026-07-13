@@ -9,24 +9,40 @@
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-<link rel="icon" href="/favicon.ico">
-<!-- Tells the browser to use icon.svg from the public folder
-     as the favicon -->
-    <%= yield :head %>
+    <link rel="icon" href="/favicon.ico">
+    <!-- Tells the browser to use icon.svg from the public folder
+      as the favicon -->
+      <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+      <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+      <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+      <link rel="icon" href="/icon.png" type="image/png">
+      <link rel="icon" href="/icon.svg" type="image/svg+xml">
+      <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
+      <%# Includes all stylesheet files in app/assets/stylesheets %>
+      <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+      <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-gray-50">
+  <body class="bg-[#05070b]">
+    <div class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-4">
+      <% flash.each do |type, message| %>
+        <div data-controller="flash"
+             class="mb-4 px-4 py-3 rounded-xl border shadow-lg backdrop-blur-xl transition-opacity duration-500 text-center
+                    <%= case type.to_sym
+                        when :alert
+                          "bg-red-500/10 border-red-500/40 text-red-300"
+                        when :notice
+                          "bg-green-500/10 border-green-500/40 text-green-300"
+                        else
+                          "bg-blue-500/10 border-blue-500/40 text-blue-300"
+                        end %>">
+                        <%= message %>
+        </div>
+      <% end %>
+    </div>
     <%= yield %>
   </body>
 </html>
