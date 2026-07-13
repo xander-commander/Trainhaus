@@ -39,7 +39,7 @@ class ProjectsController < ApplicationController
   # Also, this method only runs for :show
   # (not for index, new, or create).
 
-  before_action :require_admin, except: [:index, :show]
+  before_action :require_admin, except: [ :index, :show ]
   # This runs require_admin BEFORE the new and create actions.
   #
   # It acts as authorization logic (role-based access control).

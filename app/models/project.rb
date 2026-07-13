@@ -4,7 +4,7 @@ class Project < ApplicationRecord
   #
   # This creates the inverse of:
   #   has_many :projects
-  #                                                                             
+  #
   # It adds:
   #   project.user
   #
@@ -14,7 +14,7 @@ class Project < ApplicationRecord
   # In the app:
   # Projects are created by admins, so this tracks
   # which admin created it.
-  
+
   validates :title, presence: true
   validates :description, presence: true
   validates :requirements, presence: true
