@@ -39,7 +39,7 @@ class ProjectsController < ApplicationController
   # Also, this method only runs for :show
   # (not for index, new, or create).
 
-  before_action :require_admin, only: [ :new, :create, :destroy ]
+  before_action :require_admin, except: [:index, :show]
   # This runs require_admin BEFORE the new and create actions.
   #
   # It acts as authorization logic (role-based access control).
@@ -102,12 +102,18 @@ class ProjectsController < ApplicationController
     # a new project.
     #
 
-    @project = Project.new(project_params)
-    # This builds new Project object using only permitted
-    # parameters.
+    @project = current_user.projects.new(project_params)
+    # This builds a new Project object through the user's
+    # has_many :projects association.
+    #
+    # Using current_user.projects automatically sets:
+    #   project.user_id = current_user.id
+    #
+    # This ensures the project is owned by the currently
+    # logged-in user (in this case, an admin).
     #
     # project_params is defined below and filters incoming
-    # form data for security.
+    # form data using Strong Parameters for security.
 
     if @project.save
       # .save attempts to:

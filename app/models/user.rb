@@ -1,4 +1,21 @@
 class User < ApplicationRecord
+  
+  has_many :projects, dependent: :destroy
+  # A user can own multiple projects.
+  #
+  # This sets up a one-to-many relationship:
+  #   One user -> Many projects
+  #
+  # It allows us to do things like:
+  #   user.projects
+  
+  # If you add dependent: destroy deleting a user
+  # will also delete projects they created.
+
+  def admin?
+    role == "admin"
+  end
+  
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,

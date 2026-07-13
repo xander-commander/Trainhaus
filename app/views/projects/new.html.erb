@@ -13,7 +13,7 @@
       <div class="mb-12 flex items-center justify-between">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.3em] text-cyan-300/70">
-            Create Project
+          Create Project
           </p>
           <h1 class="mt-2 text-3xl font-semibold text-white">
             Initialize New Module
@@ -21,9 +21,19 @@
         </div>
 
         <%= link_to "Cancel",
-              projects_path,
-              class: "rounded-xl border border-white/10 px-5 py-2 text-sm text-white/60 transition hover:border-white/30 hover:text-white" %>
+          projects_path,
+          class: "rounded-xl border border-white/10 px-5 py-2 text-sm text-white/60 transition hover:border-white/30 hover:text-white" %>
       </div>
+
+      <% if @project.errors.any? %>
+        <div class="mb-8 rounded-xl border border-red-400/30 bg-red-400/10 px-6 py-4 text-red-200">
+          <ul class="space-y-1 text-sm">
+            <% @project.errors.full_messages.each do |message| %>
+              <li>• <%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
 
       <!-- Glass Form Card -->
       <div class="relative">
@@ -36,43 +46,43 @@
             <!-- Title -->
             <div class="mb-8">
               <%= f.label :title,
-                    class: "block mb-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40" %>
+                class: "block mb-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40" %>
 
               <%= f.text_field :title,
-                    placeholder: "Give a good title...",
-                    class: "w-full rounded-xl border border-white/10 bg-[#0f1629]/80 px-5 py-4 text-white text-lg focus:border-cyan-300/60 focus:outline-none focus:ring-1 focus:ring-cyan-300/40 transition" %>
+                placeholder: "Give a good title...",
+                class: "w-full rounded-xl border border-white/10 bg-[#0f1629]/80 px-5 py-4 text-white text-lg focus:border-cyan-300/60 focus:outline-none focus:ring-1 focus:ring-cyan-300/40 transition" %>
             </div>
 
             <!-- Description -->
             <div class="mb-8">
               <%= f.label :description,
-                    class: "block mb-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40" %>
+                class: "block mb-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40" %>
 
               <%= f.text_area :description,
-                    rows: 6,
-                    placeholder: "Describe the goal and scope of this project...",
-                    class: "w-full rounded-xl border border-white/10 bg-[#0f1629]/80 px-5 py-4 text-white leading-relaxed focus:border-cyan-300/60 focus:outline-none focus:ring-1 focus:ring-cyan-300/40 transition" %>
+                rows: 6,
+                placeholder: "Describe the goal and scope of this project...",
+                class: "w-full rounded-xl border border-white/10 bg-[#0f1629]/80 px-5 py-4 text-white leading-relaxed focus:border-cyan-300/60 focus:outline-none focus:ring-1 focus:ring-cyan-300/40 transition" %>
             </div>
 
             <!-- Requirements -->
             <div class="mb-10">
               <%= f.label :requirements,
-                    class: "block mb-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40" %>
+                class: "block mb-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40" %>
 
               <%= f.text_area :requirements,
-                    rows: 10,
-                    placeholder: "Enter one requirement per line...",
-                    class: "w-full rounded-xl border border-white/10 bg-[#0f1629]/80 px-5 py-4 text-white leading-relaxed focus:border-cyan-300/60 focus:outline-none focus:ring-1 focus:ring-cyan-300/40 transition" %>
+                rows: 10,
+                placeholder: "Enter one requirement per line...",
+                class: "w-full rounded-xl border border-white/10 bg-[#0f1629]/80 px-5 py-4 text-white leading-relaxed focus:border-cyan-300/60 focus:outline-none focus:ring-1 focus:ring-cyan-300/40 transition" %>
 
               <p class="mt-3 text-xs text-white/30">
-                Each line will render as a bullet point on the project page.
+              Each line will render as a bullet point on the project page.
               </p>
             </div>
 
             <!-- Submit -->
             <div class="flex justify-end">
               <%= f.submit "Create Project",
-                    class: "rounded-xl border border-cyan-300/40 bg-cyan-300/10 px-8 py-3 font-mono text-xs uppercase tracking-[0.3em] text-cyan-200 transition hover:bg-cyan-300/20 hover:text-white active:scale-[0.98]" %>
+                class: "rounded-xl border border-cyan-300/40 bg-cyan-300/10 px-8 py-3 font-mono text-xs uppercase tracking-[0.3em] text-cyan-200 transition hover:bg-cyan-300/20 hover:text-white active:scale-[0.98]" %>
             </div>
 
           <% end %>
