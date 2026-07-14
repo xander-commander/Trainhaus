@@ -38,7 +38,7 @@
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
 
         <% if current_user&.admin? %>
-          <%= link_to "Create Project",
+          <%= link_to "Create P",
                 new_project_path,
                 class: "w-full sm:w-auto text-center rounded-2xl border border-cyan-300/40 bg-cyan-300/15 px-5 py-2.5 text-sm font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200 hover:bg-cyan-300/25 hover:text-white" %>
         <% end %>
@@ -54,11 +54,11 @@
     <!-- Page Header -->
     <div class="mt-12 mb-12">
       <h1 class="font-orbitron text-4xl sm:text-5xl tracking-[0.08em] text-white">
-        Projects
+        Pr
       </h1>
 
       <p class="mt-4 max-w-2xl text-white/60 text-lg leading-8">
-        Select a project to begin building proof of execution inside the TrainHaus environment.
+        Select a p to begin b p of execution inside the TH environment.
       </p>
     </div>
 
@@ -84,7 +84,7 @@
               </p>
 
               <div class="mt-auto pt-6">
-                <%= link_to "View Project",
+                <%= link_to "View P",
                       project_path(project),
                       class: "inline-flex items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white" %>
               </div>
@@ -100,7 +100,7 @@
     <% else %>
 
       <div class="rounded-3xl border border-white/10 bg-white/[0.05] p-12 text-center text-white/50">
-        No projects available yet.
+        No p's available yet.
       </div>
 
     <% end %>
