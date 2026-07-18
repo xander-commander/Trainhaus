@@ -8,12 +8,12 @@ class Project < ApplicationRecord
   # Each Project is connected to one Assignment.
   # The table has an assignment_id column.
   # You can call project.assignment to access it.
-  
+
   validate :only_one_active_project, on: :create
   # Before saving a new Project, Rails runs this method.
   # It only runs when creating, not updating.
   # If it adds an error, the project will not save.
-  
+
   private
   # Methods below this are internal helper methods.
   # They cannot be called from outside the model.

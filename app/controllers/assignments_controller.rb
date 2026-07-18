@@ -262,11 +262,11 @@ class AssignmentsController < ApplicationController
       # Try to save it (runs validation).
 
       redirect_to project_path(project)
-        # If successful, go to the project page.
+    # If successful, go to the project page.
 
     else
       # If validation fails (user already has active project):
-    
+
       redirect_to assignments_path, alert: project.errors.full_messages.to_sentence
     end
   end
