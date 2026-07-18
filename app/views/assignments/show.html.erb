@@ -72,11 +72,10 @@
 
           <!-- Footer Actions -->
           <div class="mt-12 flex items-center justify-between border-t border-white/10 pt-6">
-          <% if current_user&.admin? %>
             <%= link_to "← Back to assignments",
                assignments_path,
                class: "font-mono text-xs uppercase tracking-[0.22em] text-cyan-300 transition hover:text-white" %>
-
+          <% if current_user&.admin? %>
                <div class="flex gap-4">
                  <%= link_to "Edit",
                     edit_assignment_path(@assignment),
@@ -89,9 +88,19 @@
                       Delete
                     </button>
                </div>
-          <% end %>
+             <% else %>
+               <div class = "flex gap-4">
+                 <!-- Non-Admin Only: Start Project Button -->
+                  <%= button_to "Start Project",
+                    start_assignment_path(@assignment),
+                    method: :post,
+                    class: "rounded-xl border border-white/10 bg-green-600/20
+                    px-5 py-2 text-sm text-green-300 transition
+                    hover:border-green-400/60 hover:bg-green-500/30
+                    hover:text-white" %>
+                </div>
+             <% end %>
           </div>
-
         </div>
       </div>
 
