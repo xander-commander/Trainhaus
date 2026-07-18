@@ -20,7 +20,7 @@ Rails.application.routes.draw do
     # Changes default /users/sign_up to /apply.
   }
 
-  resources :projects do
+  resources :assignments do
     # Creates all standard REST routes:
     # index, show, new, create, edit, update, destroy
     # explicit way below
@@ -30,9 +30,6 @@ Rails.application.routes.draw do
     post :start, on: :member
     # Adds POST /projects/:id/start to begin (clone) project for user
   end
-
-  resources :workspaces, only: [ :show ]
-  # Creates route for viewing a user's cloned project workspace.
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

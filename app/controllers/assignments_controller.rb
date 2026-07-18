@@ -1,16 +1,4 @@
-class ProjectsController < ApplicationController
-  # This class defines a controller responsible for
-  # handling all HTTP requests related to "projects".
-  #
-  # In general backend terms:
-  # This is a request handler for routes like:
-  #   GET   /projects
-  #   GET   /projects/:id
-  #   GET   /projects/new
-  #   POST  /projects
-  #
-  # Rails automatically connects these routes to methods
-  # inside this class based on namming conventions.
+class AssignmentsController < ApplicationController
 
   before_action :authenticate_user!
   # "before_action is a Rails hook.
@@ -24,16 +12,16 @@ class ProjectsController < ApplicationController
   # If a user is not logged in, Rails will redirect them
   # to the login page automatically.
 
-  before_action :set_project, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_assignment, only: [ :show, :edit, :update, :destroy ]
 
   # This tells Rails:
-  # "Before running the show action, run set_project first."
+  # "Before running the show action, run set_assignment first."
   #
   # This prevents repeating database lookup logic inside
   # the show method like this:
   #
   # def show
-  #   @project = Project.find(params[:id])
+  #   @assignment = Assignment.find(params[:id])
   # end
   #
   # Also, this method only runs for :show
@@ -43,49 +31,49 @@ class ProjectsController < ApplicationController
   # This runs require_admin BEFORE the new and create actions.
   #
   # It acts as authorization logic (role-based access control).
-  # Only admin users are allowed to create projects.
+  # Only admin users are allowed to create assignments.
 
   def index
-    # Handles Get /projects.
-    # Retrieve all projects and display them.
+    # Handles Get /assignments.
+    # Retrieve all assignments and display them.
 
-    @projects = Project.all
-    # Project is an ActiveRecord model (database table).
+    @assignments = Assignment.all
+    # Assignment is an ActiveRecord model (database table).
     #
-    # .all retrieves every row from the projects table.
+    # .all retrieves every row from the assignments table.
     #
-    # The result is stored in @projects.
+    # The result is stored in @assignments.
     # Instance variables (starting with @) are automatically
     # available inside the corresponding view file.
   end
 
   def show
     # This method handles:
-    #   Get /projects/:id
+    #   Get /assignments/:id
     #
     # Example:
-    #   /projects/5
+    #   /assignments/5
     #
     # We don't write database logic here because
-    # set_project already ran BEFORE this method.
+    # set_assignment already ran BEFORE this method.
     #
-    # That method loaded the project into the @project
+    # That method loaded the assignment into the @assignment
     # instance variable.
     #
     # def show is still needed because Rails needs
     # an action method to handle the request and
     # render the show page. The before_action only
-    # prepares @project; show is the actual endpoint
+    # prepares @assignment; show is the actual endpoint
     # that uses it for the response.
   end
 
   def new
-    # Handles Get /projects/new
+    # Handles Get /assignments/new
 
-    # It prepares the form used to create a new project.
+    # It prepares the form used to create a new assignment.
 
-    @project = Project.new
-    # This creates a new Project object in memory.
+    @assignment = Assignment.new
+    # This creates a new Assignment object in memory.
     #
     # Important:
     # This doesn't save anything to the database.
@@ -96,26 +84,26 @@ class ProjectsController < ApplicationController
 
   def create
     # This method handles:
-    # POST /projects
+    # POST /assignments
     #
     # It receives form submission data and attemps to save
-    # a new project.
+    # a new assignment.
     #
 
-    @project = current_user.projects.new(project_params)
-    # This builds a new Project object through the user's
-    # has_many :projects association.
+    @assignment = current_user.assignments.new(assignment_params)
+    # This builds a new Assignment object through the user's
+    # has_many :assignments association.
     #
-    # Using current_user.projects automatically sets:
-    #   project.user_id = current_user.id
+    # Using current_user.assignments automatically sets:
+    #   assignment.user_id = current_user.id
     #
-    # This ensures the project is owned by the currently
+    # This ensures the assignment is owned by the currently
     # logged-in user (in this case, an admin).
     #
-    # project_params is defined below and filters incoming
+    # assignments_params is defined below and filters incoming
     # form data using Strong Parameters for security.
 
-    if @project.save
+    if @assignment.save
       # .save attempts to:
       # 1. Validate the data
       # 2. Insert a new row into the database.
@@ -123,12 +111,12 @@ class ProjectsController < ApplicationController
       # It returns true if successful,
       # false if validation fails.
 
-      redirect_to @project, notice: "Project created successfully."
+      redirect_to @assignment, notice: "Assignment created successfully."
       # If save succeeds:
-      # Redirect the browser to the project's show page.
+      # Redirect the browser to the assignment's show page.
       #
-      # redirect_to @project is shorthand for:
-      # /projects/:id
+      # redirect_to @assignment is shorthand for:
+      # /assignments/:id
       #
       # notice adds a flash message that displays on the next page.
 
@@ -138,7 +126,8 @@ class ProjectsController < ApplicationController
       render :new, status: :unprocessable_entity
       # Re-render the new form.
       #
-      # The @project object still contains user-submitted data and validation errors.
+      # The @assignment object still contains user-submitted
+      # data and validation errors.
       #
       # status 422 means:
       # "Request understood, but invalid data."
@@ -147,58 +136,58 @@ class ProjectsController < ApplicationController
 
   def edit
     # This method handles:
-    #   GET /projects/:id/edit
+    #   GET /assignments/:id/edit
     #
     # Example:
-    #   /projects/5/edit
+    #   /assignments/5/edit
     #
     # Purpose:
-    # Display a form that allows updating an existing project.
+    # Display a form that allows updating an existing assignment.
     #
-    # The project isn't fetched here because set_project already
+    # The assignment isn't fetched here because set_assignment already
     # ran before this method.
     #
-    # That means @project is already loaded from the database.
+    # That means @assignment is already loaded from the database.
     #
     # Rails will automatically render:
-    # app/views/projects/edit.html.erb
+    # app/views/assignments/edit.html.erb
     #
-    # The form in that view will bind to @project,
+    # The form in that view will bind to @assignments,
     # pre-filling existing values into the form fields.
     #
   end
 
   def update
     # This method handles:
-    #   Patch /projects/:id
+    #   Patch /assignments/:id
     #
     # It receives updated form data and attempts
-    # to modify an existing project in the database.
+    # to modify an existing assignment in the database.
     #
-    # set_project has already loaded the correct record
-    # into @project before this method runs.
+    # set_assignment has already loaded the correct record
+    # into @assignment before this method runs.
 
-    if @project.update(project_params)
+    if @assignment.update(assignment_params)
       # .update does two things internally:
       #
       # 1. Assigns the new attributes
       # 2. Calls .save automatically
       #
       # So this:
-      #   @project.update(...)
+      #   @assignment.update(...)
       #
       # is equivalent to:
-      #   @project.assign_attributes(...)
-      #   @project.save
+      #   @assignment.assign_attributes(...)
+      #   @assignment.save
       #
       # It returns true if:
       # - Validations pass
       # - The database update succeeds
 
-      redirect_to @project, notice: "Project updated successfully."
+      redirect_to @assignment, notice: "Assignment updated successfully."
       #
       # If successful:
-      # Redirect to the project's show page.
+      # Redirect to the assignment's show page.
       #
       # This creates a clean PRG pattern:
       # Post -> Redirect -> Get
@@ -208,9 +197,9 @@ class ProjectsController < ApplicationController
     else
       # If validation fails:
       #
-      # The project was NOT uploaded in the database.
+      # The assignment was NOT uploaded in the database.
       #
-      # @project now contains:
+      # @assignment now contains:
       # - The invalid submitted values
       # - Validation error messages
 
@@ -220,7 +209,7 @@ class ProjectsController < ApplicationController
       #
       # Important:
       # Render is used, (not redirect) so that:
-      # - The error messages remain attached to the @project
+      # - The error messages remain attached to the @assignment
       # - The user's input is preserved.
       #
       # Status 422 indicates:
@@ -230,13 +219,13 @@ class ProjectsController < ApplicationController
 
   def destroy
     # This method handles:
-    #   DELETE /projects/:id
+    #   DELETE /assignments/:id
     #
-    # It permanently removes a project from the database.
+    # It permanently removes a assignment from the database.
     #
-    # set_project already loaded @project before this runs.
+    # set_assignment already loaded @assignment before this runs.
 
-    @project.destroy
+    @assignment.destroy
     # .destroy:
     # - Deletes the row from the database.
     # - Runs callbacks (if any exist)
@@ -246,9 +235,9 @@ class ProjectsController < ApplicationController
     #   This action is irreversible unless soft delete is
     #   implemented.
 
-    redirect_to projects_path, notice: "Project terminated successfully."
+    redirect_to assignments_path, notice: "Assignment terminated successfully."
     #
-    # After deletion, redirect back the project index.
+    # After deletion, redirect back the assignment index.
   end
 
   private
@@ -258,15 +247,15 @@ class ProjectsController < ApplicationController
     #
     # They're internal helper methods used by this controller.
 
-    def set_project
-      # This method loads a project from the database
+    def set_assignment
+      # This method loads a assignment from the database
       # using the ID provided in the URL.
 
-      @project = Project.find(params[:id])
+      @assignment = Assignment.find(params[:id])
       # params[:id] extracts the ID from the route.
       #
       # Example:
-      #   GET /projects/10
+      #   GET /assignments/10
       #   params[:id] = "10"
       #
       # Project.find(10) retrieves that row from the database.
@@ -274,7 +263,7 @@ class ProjectsController < ApplicationController
       # If no record is found, Rails automatically raises an error.
     end
 
-    def project_params
+    def assignment_params
       # This method implements "Strong Parameters."
       #
       # It protects against mass assignment attacks.
@@ -283,9 +272,9 @@ class ProjectsController < ApplicationController
       #   admin: true
       #   created_at: some_fake_time
 
-      params.require(:project).permit(:title, :description, :requirements)
-      # require(:project)
-      #   Ensures parameters are nested under "project".
+      params.require(:assignment).permit(:title, :description, :requirements)
+      # require(:assignment)
+      #   Ensures parameters are nested under "assignment".
       #
       # permit(:title, :description)
       #   Only allows these two fields to be saved.
@@ -302,9 +291,9 @@ class ProjectsController < ApplicationController
         # &. is the safe navigation operator.
         # It prevents errors if current_user is nil.
 
-        redirect_to projects_path, alert: "Not authorized."
+        redirect_to assignments_path, alert: "Not authorized."
         # If the user is not an admin:
-        # Redirect them back to /projects.
+        # Redirect them back to /assignments.
         #
         # alert creates a flash message that appears once.
       end

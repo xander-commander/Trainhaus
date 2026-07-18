@@ -13,7 +13,7 @@
       <div class="mb-12 flex items-center justify-between">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.3em] text-cyan-300/70">
-          Create Project
+          Create Assignment
           </p>
           <h1 class="mt-2 text-3xl font-semibold text-white">
             Initialize New Module
@@ -21,14 +21,14 @@
         </div>
 
         <%= link_to "Cancel",
-          projects_path,
+          assignments_path,
           class: "rounded-xl border border-white/10 px-5 py-2 text-sm text-white/60 transition hover:border-white/30 hover:text-white" %>
       </div>
 
-      <% if @project.errors.any? %>
+      <% if @assignment.errors.any? %>
         <div class="mb-8 rounded-xl border border-red-400/30 bg-red-400/10 px-6 py-4 text-red-200">
           <ul class="space-y-1 text-sm">
-            <% @project.errors.full_messages.each do |message| %>
+            <% @assignment.errors.full_messages.each do |message| %>
               <li>• <%= message %></li>
             <% end %>
           </ul>
@@ -41,7 +41,7 @@
 
         <div class="relative rounded-3xl border border-white/10 bg-white/[0.06] p-10 backdrop-blur-2xl">
 
-          <%= form_with model: @project, local: true do |f| %>
+          <%= form_with model: @assignment, local: true do |f| %>
 
             <!-- Title -->
             <div class="mb-8">
@@ -75,13 +75,13 @@
                 class: "w-full rounded-xl border border-white/10 bg-[#0f1629]/80 px-5 py-4 text-white leading-relaxed focus:border-cyan-300/60 focus:outline-none focus:ring-1 focus:ring-cyan-300/40 transition" %>
 
               <p class="mt-3 text-xs text-white/30">
-              Each line will render as a bullet point on the project page.
+              Each line will render as a bullet point on the assignment page.
               </p>
             </div>
 
             <!-- Submit -->
             <div class="flex justify-end">
-              <%= f.submit "Create Project",
+              <%= f.submit "Create Assignment",
                 class: "rounded-xl border border-cyan-300/40 bg-cyan-300/10 px-8 py-3 font-mono text-xs uppercase tracking-[0.3em] text-cyan-200 transition hover:bg-cyan-300/20 hover:text-white active:scale-[0.98]" %>
             </div>
 

@@ -20,11 +20,11 @@
           <!-- Header -->
           <div class="mb-8">
             <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-300/70">
-            Project module
+            Assignment module
             </p>
 
             <h1 class="font-orbitron text-4xl tracking-wide text-white">
-              <%= @project.title %>
+              <%= @assignment.title %>
             </h1>
           </div>
 
@@ -38,7 +38,7 @@
             </p>
 
             <p class="leading-7 text-white/75">
-            <%= @project.description.presence || "No description provided." %>
+            <%= @assignment.description.presence || "No description provided." %>
             </p>
           </div>
 
@@ -53,9 +53,9 @@
             Requirements
             </p>
 
-            <% if @project.requirements.present? %>
+            <% if @assignment.requirements.present? %>
             <ul class="mt-4 space-y-3 text-white/75">
-              <% @project.requirements.split("\n").each do |req| %>
+              <% @assignment.requirements.split("\n").each do |req| %>
               <% next if req.strip.blank? %>
               <li class="flex gap-3 leading-7">
                 <span class="mt-2 h-2 w-2 rounded-full bg-cyan-300"></span>
@@ -73,13 +73,13 @@
           <!-- Footer Actions -->
           <div class="mt-12 flex items-center justify-between border-t border-white/10 pt-6">
           <% if current_user&.admin? %>
-            <%= link_to "← Back to projects",
-               projects_path,
+            <%= link_to "← Back to assignments",
+               assignment_path,
                class: "font-mono text-xs uppercase tracking-[0.22em] text-cyan-300 transition hover:text-white" %>
 
                <div class="flex gap-4">
                  <%= link_to "Edit",
-                    edit_project_path(@project),
+                    edit_assignment_path(@assignment),
                     class: "rounded-xl border border-white/10 bg-white/5 px-5 py-2 text-sm text-white/70 transition hover:border-cyan-300/60 hover:text-white" %>
 
                     <!-- Delete Trigger -->
@@ -113,14 +113,14 @@
         </p>
 
         <h3 class="mb-4 text-xl font-semibold text-white">
-          Permanently delete this project?
+          Permanently delete this assignment?
         </h3>
 
         <p class="mb-6 text-sm text-white/60 leading-relaxed">
         This action cannot be undone.
         <br><br>
         Please type
-        <span class="font-semibold text-red-400"><%= @project.title %></span>
+        <span class="font-semibold text-red-400"><%= @assignment.title %></span>
         to confirm.
         </p>
 
@@ -139,7 +139,7 @@
           </button>
 
           <%= button_to "Confirm Delete",
-                  project_path(@project),
+                  assignment_path(@assignment),
                   method: :delete,
                   form_class: "inline",
                   id: "confirm-delete-button",
@@ -154,7 +154,7 @@
 
   <script>
     document.addEventListener("turbo:load", function () {
-      const expectedName = "<%= j @project.title %>";
+      const expectedName = "<%= j @assignment.title %>";
       const input = document.getElementById("delete-confirm-input");
       const button = document.getElementById("confirm-delete-button");
       const modal = document.getElementById("delete-modal");

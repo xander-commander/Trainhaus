@@ -39,7 +39,7 @@
 
         <% if current_user&.admin? %>
           <%= link_to "Create P",
-                new_project_path,
+                new_assignment_path,
                 class: "w-full sm:w-auto text-center rounded-2xl border border-cyan-300/40 bg-cyan-300/15 px-5 py-2.5 text-sm font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200 hover:bg-cyan-300/25 hover:text-white" %>
         <% end %>
 
@@ -62,11 +62,11 @@
       </p>
     </div>
 
-    <% if @projects.any? %>
+    <% if @assignments.any? %>
 
       <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
 
-        <% @projects.each do |project| %>
+        <% @assignments.each do |assignment| %>
 
           <div class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] p-7 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-white/[0.09]">
 
@@ -76,16 +76,16 @@
             <div class="relative z-10 flex flex-col h-full">
 
               <h3 class="text-xl font-semibold text-white group-hover:text-cyan-200 transition line-clamp-2 leading-snug">
-                <%= link_to project.title, project_path(project) %>
+                <%= link_to assignment.title, assignment_path(assignment) %>
               </h3>
 
               <p class="mt-4 text-sm leading-7 text-white/60 line-clamp-4">
-                <%= project.description %>
+                <%= assignment.description %>
               </p>
 
               <div class="mt-auto pt-6">
                 <%= link_to "View P",
-                      project_path(project),
+                      assignment_path(assignment),
                       class: "inline-flex items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200/70 hover:bg-cyan-300/15 hover:text-white" %>
               </div>
 
