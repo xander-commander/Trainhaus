@@ -250,34 +250,26 @@ class AssignmentsController < ApplicationController
     # params[:id] comes from /assignments/1/start
     # This loads Assignment with ID = 1 from the database.
 
-    if current_user.projects.exists?(status: "active")
-      # Check if the currently logged-in user already
-      # has a project with status "active".
-      # exists? returns true or false.
+    project = current_user.projects.create!(
+      assignment: @assignment,
+      status: "active",
+      started_at: Time.current
+    )
+    # Build a new project linked to the current user
+    # and this assignment.
 
-      active_project = current_user.projects.find_by(status: "active")
-      # If one exists, fetch that active project page.
+    if project.save
+      # Try to save it (runs validation).
 
-      return
-      # Stop running the rest of the method.
-      # Prevents creating a second active project.
+      redirect_to project_path(project)
+        # If successful, go to the project page.
+
+    else
+      # If validation fails (user already has active project):
+    
+      redirect_to assignments_path, alert: project.errors.full_messages.to_sentence
     end
-
-  project = current_user.projects.create!(
-    assignment: @assignment,
-    status: "active",
-    started_at: Time.current
-  )
-    # If no active project exists: Create a new one that:
-    # - Belongs to the current user
-    # - Is linked to the current user
-    # - Has status set to "active"
-    # - Records the time it started
-
-    redirect_to project_path(project)
-      # After creating the project,
-      # redirect the user to that project's show page.
-    end
+  end
 
   private
     # Everything below this line is private.
@@ -336,5 +328,5 @@ class AssignmentsController < ApplicationController
         #
         # alert creates a flash message that appears once.
       end
-  end
+    end
 end
