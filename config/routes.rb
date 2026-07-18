@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "projects/show"
   get "home/index"
   # When someone visits "/", Rails sends the request
   # to HomeController -< index action.
@@ -21,15 +22,21 @@ Rails.application.routes.draw do
   }
 
   resources :assignments do
-    # Creates all standard REST routes:
-    # index, show, new, create, edit, update, destroy
-    # explicit way below
-    # resources :projects, only: [:index, :show, :new,
-    # :create, :edit, :update, :destroy]
+    # Create all standard RESTful routes for assignments:
+    # (index, show, new, create, edit, update, destroy)
 
-    post :start, on: :member
-    # Adds POST /projects/:id/start to begin (clone) project for user
+    member do
+      # "member" means this route works on a single
+      # assignment and requires an :id in the URL.
+
+      post :start
+        # Create a POST route called "start"
+        # for a specific assignment.
+        # Example URL: POST /assignments/1/start
+    end
   end
+
+  resources :projects, only: [:show]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
