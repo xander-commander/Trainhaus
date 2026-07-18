@@ -1,5 +1,4 @@
 class AssignmentsController < ApplicationController
-
   before_action :authenticate_user!
   # "before_action is a Rails hook.
   # A hook is a point where Rails runs your code
@@ -239,7 +238,7 @@ class AssignmentsController < ApplicationController
     #   implemented.
 
     redirect_to assignments_path, notice: "Assignment terminated successfully."
-      # After deletion, redirect back the assignment index.
+    # After deletion, redirect back the assignment index.
   end
 
   def start
@@ -247,22 +246,22 @@ class AssignmentsController < ApplicationController
     # This runs when POST /assignments/:id/start is triggered.
 
     @assignment = Assignment.find(params[:id])
-      # Find the assignment using the ID from the URL.
-      # params[:id] comes from /assignments/1/start
-      # This loads Assignment with ID = 1 from the database.
-    
-    if current_user.projects.exists?(status:"active")
+    # Find the assignment using the ID from the URL.
+    # params[:id] comes from /assignments/1/start
+    # This loads Assignment with ID = 1 from the database.
+
+    if current_user.projects.exists?(status: "active")
       # Check if the currently logged-in user already
       # has a project with status "active".
       # exists? returns true or false.
-        
+
       active_project = current_user.projects.find_by(status: "active")
       # If one exists, fetch that active project page.
 
       return
-        # Stop running the rest of the method.
-        # Prevents creating a second active project. 
-  end
+      # Stop running the rest of the method.
+      # Prevents creating a second active project.
+    end
 
   project = current_user.projects.create!(
     assignment: @assignment,
@@ -274,10 +273,10 @@ class AssignmentsController < ApplicationController
     # - Is linked to the current user
     # - Has status set to "active"
     # - Records the time it started
-    
+
     redirect_to project_path(project)
       # After creating the project,
-      # redirect the user to that project's show page. 
+      # redirect the user to that project's show page.
     end
 
   private

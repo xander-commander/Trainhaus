@@ -30,13 +30,13 @@ Rails.application.routes.draw do
       # assignment and requires an :id in the URL.
 
       post :start
-        # Create a POST route called "start"
-        # for a specific assignment.
-        # Example URL: POST /assignments/1/start
+      # Create a POST route called "start"
+      # for a specific assignment.
+      # Example URL: POST /assignments/1/start
     end
   end
 
-  resources :projects, only: [:show]
+  resources :projects, only: [ :show ]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
