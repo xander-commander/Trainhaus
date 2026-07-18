@@ -11,9 +11,7 @@ class User < ApplicationRecord
   # If you add dependent: destroy deleting a user
   # will also delete assignments they created.
 
-  def admin?
-    role == "admin"
-  end
+  has_many :projects, dependent: :destroy
 
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
@@ -31,10 +29,6 @@ class User < ApplicationRecord
 
   before_create :assign_first_user_as_admin
   # Runs before a new user is saved.
-
-  def admin?
-    role.to_s == "admin"
-  end
 
   private
   # Methods below this line are only used inside this model.
