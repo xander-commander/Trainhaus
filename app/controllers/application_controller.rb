@@ -1,4 +1,8 @@
 class ApplicationController < ActionController::Base
+  # This is the base controller for the entire application.
+  # All other controllers inherit from this.
+  # Shared logic lives here.
+
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
@@ -8,26 +12,43 @@ class ApplicationController < ActionController::Base
   protected
   # Devise requires this method to be protected.
 
+  # After user logs in
   def after_sign_in_path_for(resource)
     # Overrides Devise default redirect after login.
+    # It runs automatically after successful login.
+    # "resource" represents the logged-in user.
+    
+    if resource.projects.exists?
+      # Checks if the user has at least one project.
+      # Uses an efficient SQL EXISTS query.
+      # Does not load full project records.
 
-    active_project = resource.projects.find_by(status: "active")
-    # Look for a project belonging to this user
-    # where the status is "active".
+      projects_path
+      # Redirects to the projects index page.
+      # This becomes the user's dashboard.
+      # Only runs if projects exist.
 
-    return project_path(active_project) if active_project
-    # If an active project exists,
-    # redirect the user directly to that project's page.
+    else
+      # Runs if the user has no projects.
+      # Means they haven't selected an assignment yet.
+      # Handles first-time login case.
 
-    assignments_path
-    # If no active project exists,
-    # redirect the user to the assignments index page.
+      assignments_path
+        # Redirects to assignments page.
+        # Allows user to choose a project.
+        # Keeps onboarding flow clean.
+    end
   end
 
+  # After user signs up
   def after_sign_up_path_for(resource)
-    # if app meets minimum qualifications, redirect to application
-    # review page, if not, to a page that kindly tells them their
-    # application did not meet the min. qualifications.
+    # This overrides Devise's signup redirect.
+    # Always runs after successful registration.
+    # Resource again represents the new user.
+
     assignment_path
+    # Sends new users to assignments page
+    # Begins onboarding flow immediately.
+    # Avoids empty dashboard confusion.
   end
 end
