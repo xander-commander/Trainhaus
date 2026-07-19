@@ -36,7 +36,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :projects, only: [ :show ] do
+  resources :projects, only: [ :index, :show ] do
     # This creates routes (URLs) for the "projects" resource.
     # "only: [:show]" means only allow viewing one project.
     # It generates GET /projects/:id -> projects#show
