@@ -45,7 +45,7 @@ Rails.application.routes.draw do
       # "member" means this route applies to ONE specific project.
       # It will require a project ID in the URL.
       # Example: /projects/1/complete
-    end 
+    end
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
