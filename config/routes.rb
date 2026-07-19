@@ -36,7 +36,17 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :projects, only: [ :show ]
+  resources :projects, only: [ :show ] do
+    # This creates routes (URLs) for the "projects" resource.
+    # "only: [:show]" means only allow viewing one project.
+    # It generates GET /projects/:id -> projects#show
+
+    member do
+      # "member" means this route applies to ONE specific project.
+      # It will require a project ID in the URL.
+      # Example: /projects/1/complete
+    end
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
