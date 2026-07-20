@@ -242,32 +242,34 @@ class AssignmentsController < ApplicationController
   end
 
   def start
-    # Define a controller action called "start".
-    # This runs when POST /assignments/:id/start is triggered.
+    # Controller action triggered by POST /assignments/:id/start
 
     @assignment = Assignment.find(params[:id])
-    # Find the assignment using the ID from the URL.
-    # params[:id] comes from /assignments/1/start
-    # This loads Assignment with ID = 1 from the database.
+    # Loads the selected assignment from database.
 
-    project = current_user.projects.create!(
+    project = current_user.projects.build(
       assignment: @assignment,
       status: "active",
       started_at: Time.current
     )
-    # Build a new project linked to the current user
-    # and this assignment.
+    # Build a new project linked to:
+    # - current user
+    # - selected assignment
+    # Doesn't save yet
+    # Allows validations + snapshot callback to run
 
     if project.save
-      # Try to save it (runs validation).
+      # Attempts to save project
+      # Runs:
+      # - snapshot copy callback
+      # - only_one_active_project validation
+      # - cannot_reuse_assignment validation
 
-      redirect_to project_path(project)
-    # If successful, go to the project page.
+      redirect_to project_path(project), notice: "Project started successfully."
+      # If validation fails (duplicate or active project exists):
 
-    else
-      # If validation fails (user already has active project):
-
-      redirect_to assignments_path, alert: project.errors.full_messages.to_sentence
+      redirect_to assignments_path(@assignment),
+          alert: project.errors.full_messages.to_sentence
     end
   end
 
