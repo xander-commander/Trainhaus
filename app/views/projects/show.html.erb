@@ -25,7 +25,7 @@
             </p>
 
             <h1 class="font-orbitron text-4xl tracking-wide text-white">
-              <%= @project.assignment.title %>
+              <%= @project.title %>
             </h1>
           </div>
 
@@ -63,11 +63,11 @@
           <!-- Assignment Description -->
           <div class="space-y-4">
             <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-white/40">
-              Assignment Description
+              Project Description
             </p>
 
             <p class="leading-7 text-white/75">
-              <%= @project.assignment.description.presence || "No description provided." %>
+              <%= @project.description.presence || "No description provided." %>
             </p>
           </div>
 
