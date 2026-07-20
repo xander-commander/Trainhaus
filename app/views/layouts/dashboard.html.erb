@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Dashboard</title>
+  <!-- Browser tab title -->
+
+  <%= csrf_meta_tags %>
+  <!-- Security protection -->
+
+  <%= csp_meta_tag %>
+  <!-- Content security policy -->
+
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <!-- Loads CSS -->
+
+  <%= javascript_importmap_tags %>
+  <!-- Loads Turbo + JS -->
+</head>
+
+<body class="min-h-screen bg-slate-900 text-white">
+<!-- Full height -->
+<!-- Dark background -->
+<!-- White text -->
+
+  <div class="flex min-h-screen">
+  <!-- Sidebar + main layout -->
+
+    <aside class="w-64 border-r border-white/10 p-6">
+    <!-- Sidebar container -->
+
+      <h2 class="text-lg font-semibold mb-6">
+        Dashboard
+      </h2>
+      <!-- Sidebar title -->
+
+      <nav class="flex flex-col gap-4 text-sm">
+      <!-- Navigation links -->
+
+        <%= link_to "Projects", projects_path, class: "hover:text-cyan-400" %>
+        <!-- Link to projects -->
+
+        <%= link_to "Assignments", assignments_path, class: "hover:text-cyan-400" %>
+        <!-- Link to assignments -->
+
+        <%= link_to "Logout",
+              destroy_user_session_path,
+              data: { turbo_method: :delete },
+              class: "text-red-400 hover:text-red-300" %>
+        <!-- Logout link -->
+      </nav>
+
+    </aside>
+
+    <main class="flex-1 p-10">
+    <!-- Main content area -->
+
+      <%= yield %>
+      <!-- This is where each page loads -->
+
+    </main>
+
+  </div>
+
+</body>
+</html>

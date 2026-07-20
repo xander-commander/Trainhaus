@@ -1,0 +1,27 @@
+<h1 class="text-2xl font-semibold mb-6">
+  Your Projects
+</h1>
+<!-- Page title -->
+<!-- Styled large -->
+<!-- Adds spacing below -->
+
+<% @projects.each do |project| %>
+  <!-- Loops through each project -->
+  <!-- @projects comes from controller -->
+  <!-- Renders one block per project -->
+
+  <div class="mb-4 p-4 border border-white/10 rounded">
+    <!-- Card container -->
+    <!-- Adds spacing and border -->
+    <!-- Slight rounding -->
+
+    <h2 class="text-lg font-medium">
+      <%= link_to project.title, project_path(project), class: "hover:text-cyan-400" %>
+      <!-- Displays project title -->
+      <!-- Links to project show page -->
+      <!-- Styled hover color -->
+    </h2>
+
+  </div>
+
+<% end %>
