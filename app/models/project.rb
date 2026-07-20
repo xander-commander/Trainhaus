@@ -10,9 +10,9 @@ class Project < ApplicationRecord
   # You can call project.assignment to access it.
 
   before_validation :copy_assignment_snapshot, on: :create
-    # Runs before validations when a new project is created.
-    # Copies assignment fields into project.
-    # Ensures snapshot data is saved. 
+  # Runs before validations when a new project is created.
+  # Copies assignment fields into project.
+  # Ensures snapshot data is saved.
 
   validate :only_one_active_project, on: :create
   # Before saving a new Project, Rails runs this method.
@@ -44,50 +44,19 @@ class Project < ApplicationRecord
     # Copies assignment data into project.
     # Runs automatically before validation.
     # Only when creating a new project.
-    
+
     return unless assignment
-      # Stop here if there's no assignment.
-      # This prevents errors from trying to use something
-      # that doesn't exist.  
-    
+    # Stop here if there's no assignment.
+    # This prevents errors from trying to use something
+    # that doesn't exist.
+
     self.title = assignment.title
-      # Copies title from assignment into projecet record.
+    # Copies title from assignment into projecet record.
 
     self.description = assignment.description
-      # Copies description from assignment into projecet record.
+    # Copies description from assignment into projecet record.
 
     self.requirements = assignment.requirements
-      # Copies requirements from assignment into projecet record.
-
+    # Copies requirements from assignment into projecet record.
   end
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 end

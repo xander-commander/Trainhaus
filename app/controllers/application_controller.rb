@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
     # Overrides Devise default redirect after login.
     # It runs automatically after successful login.
     # "resource" represents the logged-in user.
-    
+
     if resource.projects.exists?
       # Checks if the user has at least one project.
       # Uses an efficient SQL EXISTS query.
@@ -34,9 +34,9 @@ class ApplicationController < ActionController::Base
       # Handles first-time login case.
 
       assignments_path
-        # Redirects to assignments page.
-        # Allows user to choose a project.
-        # Keeps onboarding flow clean.
+      # Redirects to assignments page.
+      # Allows user to choose a project.
+      # Keeps onboarding flow clean.
     end
   end
 

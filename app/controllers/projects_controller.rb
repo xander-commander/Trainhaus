@@ -6,11 +6,11 @@ class ProjectsController < ApplicationController
   before_action :authenticate_user!
   # Ensures user must be logged in.
   # Protects all actions in this controller.
-  
+
   layout "dashboard"
   # Users dashboard layout instead of default layout.
   # Wraps content inside sidebar shell.
-  
+
   def index
     @projects = current_user.projects
     # Loads projects belonging to logged-in user.
