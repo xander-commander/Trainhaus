@@ -2,64 +2,78 @@
 <html>
 <head>
   <title>User Dashboard</title>
-  <!-- Browser tab title -->
 
   <%= csrf_meta_tags %>
-  <!-- Security protection -->
-
   <%= csp_meta_tag %>
-  <!-- Content security policy -->
 
   <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-  <!-- Loads CSS -->
-
   <%= javascript_importmap_tags %>
-  <!-- Loads Turbo + JS -->
 </head>
 
-<body class="min-h-screen bg-slate-900 text-white">
-<!-- Full height -->
-<!-- Dark background -->
-<!-- White text -->
+<body class="bg-white text-slate-900">
 
-  <div class="flex min-h-screen">
-  <!-- Sidebar + main layout -->
+  <!-- GLOBAL NAV -->
+  <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-2.5">
 
-    <aside class="w-64 border-r border-white/10 p-6">
-    <!-- Sidebar container -->
+    <!-- LEFT: Logo + App Name -->
+    <div class="flex items-center gap-2">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white">
+        <!-- Simple grid icon replacement -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <rect x="3" y="3" width="7" height="7" stroke-width="2"></rect>
+          <rect x="14" y="3" width="7" height="7" stroke-width="2"></rect>
+          <rect x="3" y="14" width="7" height="7" stroke-width="2"></rect>
+          <rect x="14" y="14" width="7" height="7" stroke-width="2"></rect>
+        </svg>
+      </div>
+      <span class="text-sm font-semibold tracking-tight">
+        App Name
+      </span>
+    </div>
 
-      <h2 class="text-lg font-semibold mb-6">
-        Dashboard
-      </h2>
-      <!-- Sidebar title -->
+    <!-- CENTER NAV ITEMS -->
+    <div class="flex items-center gap-1">
 
-      <nav class="flex flex-col gap-4 text-sm">
-      <!-- Navigation links -->
+      <%= link_to dashboard_path,
+        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium #{current_page?(dashboard_path) ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}" do %>
+        <span>Dashboard</span>
+      <% end %>
 
-        <%= link_to "Projects", projects_path, class: "hover:text-cyan-400" %>
-        <!-- Link to projects -->
+      <%= link_to projects_path,
+        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium #{current_page?(projects_path) ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}" do %>
+        <span>Projects</span>
+      <% end %>
 
-        <%= link_to "Assignments", assignments_path, class: "hover:text-cyan-400" %>
-        <!-- Link to assignments -->
+      <%= link_to assignments_path,
+        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium #{current_page?(assignments_path) ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}" do %>
+        <span>Assignments</span>
+      <% end %>
 
-        <%= link_to "Logout",
-              destroy_user_session_path,
-              data: { turbo_method: :delete },
-              class: "text-red-400 hover:text-red-300" %>
-        <!-- Logout link -->
-      </nav>
+      <%= link_to "#",
+        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100" do %>
+        <span>Profile</span>
+      <% end %>
 
-    </aside>
+      <%= link_to "#",
+        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100" do %>
+        <span>Settings</span>
+      <% end %>
 
-    <main class="flex-1 p-10">
-    <!-- Main content area -->
+    </div>
 
-      <%= yield %>
-      <!-- This is where each page loads -->
+    <!-- RIGHT: Logout -->
+    <%= link_to destroy_user_session_path,
+          data: { turbo_method: :delete },
+          class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100" do %>
+      <span>Logout</span>
+    <% end %>
 
-    </main>
+  </header>
 
-  </div>
+  <!-- PAGE CONTENT -->
+  <main>
+    <%= yield %>
+  </main>
 
 </body>
 </html>
