@@ -3,6 +3,21 @@ Rails.application.routes.draw do
   get "home/index"
   # When someone visits "/", Rails sends the request
   # to HomeController -< index action.
+  
+  get "/dashboard", to: "dashboard#index", as: :dashboard
+  # Creates "/dashboard route
+  # Sends request to DashboardController
+  # Creates helper method dashboard_path
+  
+  namespace :admin do
+    # Creates routes inside /admin
+    # Automaticlly prefixes controllers with Admin::
+    # Automatically prefixes route helpers with admin_
+      root to: "dashboard#index"
+        # Makes "/admin" go to Admin::DashboardController
+        # This becomes admin_root_path
+        # Only for admin namespace
+  end
 
   # Defines the root path route ("/")
   root "home#index"
