@@ -1,7 +1,8 @@
 <div class="flex min-h-screen w-full bg-white text-slate-900">
 
-  <!-- LEFT WHITE SIDEBAR -->
+  <!-- LEFT SIDEBAR -->
   <aside class="flex w-72 shrink-0 flex-col border-r border-slate-200 bg-slate-50">
+    <!-- Sidebar container -->
 
     <div class="flex items-center gap-2 px-6 py-6">
       <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white text-xs">
@@ -34,7 +35,6 @@
     <div class="mt-6 flex-1 overflow-y-auto px-4 pb-6">
       <div class="rounded-xl border border-slate-200 bg-white p-4">
 
-        <!-- DESCRIPTION -->
         <div id="description" class="spec-content">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Project Description
@@ -44,7 +44,6 @@
           </p>
         </div>
 
-        <!-- REQUIREMENTS -->
         <div id="requirements" class="spec-content hidden">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Requirements
@@ -66,19 +65,17 @@
           <% end %>
         </div>
 
-        <!-- DESIGN -->
         <div id="design" class="spec-content hidden">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Design
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-slate-600">
-            Clean white canvas, soft borders, generous spacing, restrained typography.
+            Clean white canvas, soft borders, generous spacing.
           </p>
         </div>
 
       </div>
     </div>
-
   </aside>
 
   <!-- MAIN CONTENT -->
@@ -114,65 +111,81 @@
       </div>
     </div>
 
-    <!-- STATUS BAR -->
-    <div class="flex items-center justify-between border-b border-slate-200 bg-amber-50 px-8 py-2">
-      <div class="flex items-center gap-2">
-        <span class="h-2 w-2 animate-pulse rounded-full bg-amber-500"></span>
-        <span class="text-xs font-medium text-amber-700">
-          Current status: In Progress
-        </span>
-      </div>
-
-      <button class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700">
-        Submit Milestone for Review
-      </button>
-    </div>
-
     <!-- MILESTONE CONTENT -->
     <div class="flex-1 overflow-y-auto p-10">
 
-      <% ["m1", "m2", "m3", "m4"].each do |id| %>
-        <div id="<%= id %>" class="milestone-content hidden">
-          <h2 class="text-xl font-semibold mb-4"><%= id.upcase %></h2>
-          <p class="text-sm text-slate-600">
-            Milestone details go here.
+      <!-- ✅ MILESTONE 1 -->
+      <div id="m1" class="milestone-content hidden">
+
+        <div class="mx-auto max-w-3xl">
+          <h2 class="text-xl font-semibold tracking-tight text-slate-900">
+            Authentication & User Profiles
+          </h2>
+
+          <p class="mt-2 text-sm text-slate-600">
+            <span class="font-medium text-slate-800">Objective: </span>
+            Build secure authentication and user profile system.
           </p>
+
+          <div class="mt-6 space-y-5">
+
+            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h3 class="text-sm font-semibold tracking-tight text-slate-900">
+                Implementation Requirements
+              </h3>
+
+              <ul class="mt-3 space-y-3">
+
+                <% ["Create User model",
+                    "Add validations",
+                    "Implement sign up / login",
+                    "Build profile page"].each do |item| %>
+
+                  <li class="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+                    >
+                    <span class="text-sm text-slate-600">
+                      <%= item %>
+                    </span>
+                  </li>
+
+                <% end %>
+
+              </ul>
+            </div>
+
+          </div>
         </div>
-      <% end %>
+
+      </div>
+
+      <!-- Placeholder milestones -->
+      <div id="m2" class="milestone-content hidden">
+        <p class="text-sm text-slate-600">Milestone 2 details go here.</p>
+      </div>
+
+      <div id="m3" class="milestone-content hidden">
+        <p class="text-sm text-slate-600">Milestone 3 details go here.</p>
+      </div>
+
+      <div id="m4" class="milestone-content hidden">
+        <p class="text-sm text-slate-600">Milestone 4 details go here.</p>
+      </div>
 
       <div id="submit" class="milestone-content hidden">
-        <h2 class="text-xl font-semibold mb-4">Submit Project</h2>
-        <p class="text-sm text-slate-600">
-          Final submission instructions here.
-        </p>
+        <p class="text-sm text-slate-600">Final submission instructions here.</p>
       </div>
 
     </div>
 
   </main>
-
 </div>
 
 <script>
-  // SPEC TAB SWITCHING
-  const specTabs = document.querySelectorAll(".spec-tab");
-  const specContents = document.querySelectorAll(".spec-content");
+document.addEventListener("turbo:load", function() {
 
-  specTabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      specTabs.forEach(t => {
-        t.classList.remove("bg-white","text-slate-900","shadow-sm","ring-1","ring-slate-200");
-        t.classList.add("text-slate-600");
-      });
-
-      specContents.forEach(c => c.classList.add("hidden"));
-
-      tab.classList.add("bg-white","text-slate-900","shadow-sm","ring-1","ring-slate-200");
-      document.getElementById(tab.dataset.tab).classList.remove("hidden");
-    });
-  });
-
-  // MILESTONE TAB SWITCHING
   const milestoneTabs = document.querySelectorAll(".milestone-tab");
   const milestoneContents = document.querySelectorAll(".milestone-content");
 
@@ -183,6 +196,7 @@
 
   milestoneTabs.forEach(tab => {
     tab.addEventListener("click", () => {
+
       milestoneTabs.forEach(t => {
         t.classList.remove("border-slate-900","text-slate-900","font-medium");
         t.classList.add("border-transparent","text-slate-500");
@@ -195,6 +209,9 @@
 
       const target = document.getElementById(tab.dataset.milestone);
       if (target) target.classList.remove("hidden");
+
     });
   });
+
+});
 </script>
