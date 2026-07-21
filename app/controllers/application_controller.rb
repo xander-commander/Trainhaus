@@ -23,10 +23,9 @@ class ApplicationController < ActionController::Base
       # Uses an efficient SQL EXISTS query.
       # Does not load full project records.
 
-      projects_path
-      # Redirects to the projects index page.
-      # This becomes the user's dashboard.
-      # Only runs if projects exist.
+      dashboard_path
+      # Redirects to the dashboard page.
+      # Only runs if user has current project.
 
     else
       # Runs if the user has no projects.
