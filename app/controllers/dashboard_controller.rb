@@ -3,7 +3,7 @@ class DashboardController < ApplicationController
   # Runs this method before any action in this controller.
   # Ensures only logged-in users can access the dashboard.
   # If not logged-in, user is redirected to login page.
-  
+
   def index
     # This method runs when someone visits /dashboard.
     # Corresponds to app/views/dashboard/index.html.erb
