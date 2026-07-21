@@ -1,5 +1,4 @@
 class MilestonesController < ApplicationController
-  
   before_action :authenticate_user!
   # This forces users to be logged in before viewing milestones.
 
@@ -41,5 +40,4 @@ class MilestonesController < ApplicationController
       # If milestone id doesn’t exist, return nil
     end
   end
-
 end
