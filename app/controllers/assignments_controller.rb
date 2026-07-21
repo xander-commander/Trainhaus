@@ -305,7 +305,7 @@ class AssignmentsController < ApplicationController
       #   admin: true
       #   created_at: some_fake_time
 
-      params.require(:assignment).permit(:title, :description, :requirements)
+      params.require(:assignment).permit(:title, :description, :requirements, :design)
       # require(:assignment)
       #   Ensures parameters are nested under "assignment".
       #

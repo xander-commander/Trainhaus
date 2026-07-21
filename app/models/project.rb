@@ -58,5 +58,8 @@ class Project < ApplicationRecord
 
     self.requirements = assignment.requirements
     # Copies requirements from assignment into projecet record.
+
+    self.design = assignment.design
+    # Copies design from assignment into project record.
   end
 end
