@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "dashboard/index"
   get "projects/show"
   get "home/index"
   # When someone visits "/", Rails sends the request

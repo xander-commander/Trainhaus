@@ -1,0 +1,200 @@
+<div class="flex min-h-screen w-full bg-white text-slate-900">
+
+  <!-- LEFT WHITE SIDEBAR -->
+  <aside class="flex w-72 shrink-0 flex-col border-r border-slate-200 bg-slate-50">
+
+    <div class="flex items-center gap-2 px-6 py-6">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white text-xs">
+        💬
+      </div>
+      <span class="text-sm font-semibold tracking-tight">
+        Project Specs
+      </span>
+    </div>
+
+    <!-- SPEC TABS -->
+    <nav class="flex flex-col gap-1 px-4">
+      <button data-tab="description"
+        class="spec-tab rounded-lg px-3 py-2 text-left text-sm bg-white text-slate-900 shadow-sm ring-1 ring-slate-200">
+        Description
+      </button>
+
+      <button data-tab="requirements"
+        class="spec-tab rounded-lg px-3 py-2 text-left text-sm text-slate-600 hover:bg-white">
+        Requirements
+      </button>
+
+      <button data-tab="design"
+        class="spec-tab rounded-lg px-3 py-2 text-left text-sm text-slate-600 hover:bg-white">
+        Design
+      </button>
+    </nav>
+
+    <!-- SPEC CONTENT -->
+    <div class="mt-6 flex-1 overflow-y-auto px-4 pb-6">
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+
+        <!-- DESCRIPTION -->
+        <div id="description" class="spec-content">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Project Description
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            <%= @active_project&.description %>
+          </p>
+        </div>
+
+        <!-- REQUIREMENTS -->
+        <div id="requirements" class="spec-content hidden">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Requirements
+          </h3>
+
+          <% if @active_project&.requirements.present? %>
+            <ul class="mt-3 space-y-2">
+              <% @active_project.requirements.split("\n").each do |req| %>
+                <li class="flex items-start gap-2 text-sm text-slate-600">
+                  <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-slate-300"></span>
+                  <%= req %>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="mt-3 text-sm text-slate-500">
+              No requirements provided.
+            </p>
+          <% end %>
+        </div>
+
+        <!-- DESIGN -->
+        <div id="design" class="spec-content hidden">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Design
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Clean white canvas, soft borders, generous spacing, restrained typography.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex flex-1 flex-col">
+
+    <!-- HEADER -->
+    <header class="border-b border-slate-200 px-8 py-6">
+      <h1 class="text-lg font-semibold tracking-tight">
+        <%= @active_project&.title || "No Active Project" %>
+      </h1>
+    </header>
+
+    <!-- MILESTONE TABS -->
+    <div class="border-b border-slate-200">
+      <div class="flex items-center gap-1 px-6">
+
+        <% ["Milestone 1", "Milestone 2", "Milestone 3", "Milestone 4"].each_with_index do |label, index| %>
+          <button
+            data-milestone="m<%= index + 1 %>"
+            class="milestone-tab border-b-2 border-transparent px-4 py-3 text-sm text-slate-500 hover:text-slate-900"
+          >
+            🏁 <%= label %>
+          </button>
+        <% end %>
+
+        <button
+          data-milestone="submit"
+          class="milestone-tab ml-2 border-b-2 border-transparent px-4 py-3 text-sm text-slate-500 hover:text-slate-900"
+        >
+          🚀 Submit Project
+        </button>
+
+      </div>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="flex items-center justify-between border-b border-slate-200 bg-amber-50 px-8 py-2">
+      <div class="flex items-center gap-2">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-amber-500"></span>
+        <span class="text-xs font-medium text-amber-700">
+          Current status: In Progress
+        </span>
+      </div>
+
+      <button class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700">
+        Submit Milestone for Review
+      </button>
+    </div>
+
+    <!-- MILESTONE CONTENT -->
+    <div class="flex-1 overflow-y-auto p-10">
+
+      <% ["m1", "m2", "m3", "m4"].each do |id| %>
+        <div id="<%= id %>" class="milestone-content hidden">
+          <h2 class="text-xl font-semibold mb-4"><%= id.upcase %></h2>
+          <p class="text-sm text-slate-600">
+            Milestone details go here.
+          </p>
+        </div>
+      <% end %>
+
+      <div id="submit" class="milestone-content hidden">
+        <h2 class="text-xl font-semibold mb-4">Submit Project</h2>
+        <p class="text-sm text-slate-600">
+          Final submission instructions here.
+        </p>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+  // SPEC TAB SWITCHING
+  const specTabs = document.querySelectorAll(".spec-tab");
+  const specContents = document.querySelectorAll(".spec-content");
+
+  specTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      specTabs.forEach(t => {
+        t.classList.remove("bg-white","text-slate-900","shadow-sm","ring-1","ring-slate-200");
+        t.classList.add("text-slate-600");
+      });
+
+      specContents.forEach(c => c.classList.add("hidden"));
+
+      tab.classList.add("bg-white","text-slate-900","shadow-sm","ring-1","ring-slate-200");
+      document.getElementById(tab.dataset.tab).classList.remove("hidden");
+    });
+  });
+
+  // MILESTONE TAB SWITCHING
+  const milestoneTabs = document.querySelectorAll(".milestone-tab");
+  const milestoneContents = document.querySelectorAll(".milestone-content");
+
+  if (milestoneTabs.length > 0) {
+    milestoneTabs[0].classList.add("border-slate-900","text-slate-900","font-medium");
+    milestoneContents[0].classList.remove("hidden");
+  }
+
+  milestoneTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      milestoneTabs.forEach(t => {
+        t.classList.remove("border-slate-900","text-slate-900","font-medium");
+        t.classList.add("border-transparent","text-slate-500");
+      });
+
+      milestoneContents.forEach(c => c.classList.add("hidden"));
+
+      tab.classList.remove("border-transparent","text-slate-500");
+      tab.classList.add("border-slate-900","text-slate-900","font-medium");
+
+      const target = document.getElementById(tab.dataset.milestone);
+      if (target) target.classList.remove("hidden");
+    });
+  });
+</script>
