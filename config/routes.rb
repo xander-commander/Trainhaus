@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "milestones/show"
   get "dashboard/index"
   get "projects/show"
   get "home/index"
@@ -63,6 +64,8 @@ Rails.application.routes.draw do
       # Example: /projects/1/complete
     end
   end
+
+  resources :milestones, only: [:show]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
