@@ -41,6 +41,15 @@ Rails.application.routes.draw do
   resources :assignments do
     # Create all standard RESTful routes for assignments:
     # (index, show, new, create, edit, update, destroy)
+    
+    resources :milestones do
+      # Creates nested RESTful routes for milestones
+      # under assignments
+      
+      resources :milestone_items, only: [:create, :update, :destroy]
+      # Creates nested routes for milestone items (create, update,
+      # delete only)
+    end
 
     member do
       # "member" means this route works on a single

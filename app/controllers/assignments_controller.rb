@@ -267,9 +267,7 @@ class AssignmentsController < ApplicationController
 
       redirect_to project_path(project), notice: "Project started successfully."
       # If validation fails (duplicate or active project exists):
-
-      redirect_to assignments_path(@assignment),
-          alert: project.errors.full_messages.to_sentence
+      # alert: project.errors.full_messages.to_sentence
     end
   end
 
