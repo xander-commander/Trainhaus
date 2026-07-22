@@ -12,13 +12,30 @@ Rails.application.routes.draw do
   # Creates helper method dashboard_path
 
   namespace :admin do
-      # Creates routes inside /admin
-      # Automaticlly prefixes controllers with Admin::
-      # Automatically prefixes route helpers with admin_
-      root to: "dashboard#index"
-    # Makes "/admin" go to Admin::DashboardController
-    # This becomes admin_root_path
-    # Only for admin namespace
+  # Creates an admin namespace, so every route inside
+  # starts with /admin and maps to controllers inside
+  # the admin models.
+  # A namespace groups routes and controllers under a
+  # shared prefix and module.
+      
+    root to: "dashboard#index"
+    # Sets the admin homepage route to
+    # Admin::DashboardController#index
+
+    resources :assignments do
+    # Create RESTful routes for assignments inside the
+    # admin namespace. A RESTful route in Rails maps
+    # HTTP verbs to standard CRUD controller actions
+    # for a resource.
+
+      resources :milestones do
+      # Creates nested milestone routes under each assignment.
+
+        resources :milestone_items, only: [:create, :destroy]
+        # Creates only create and destroy routes for
+        # milestone_items under each milestone.
+      end
+    end
   end
 
   # Defines the root path route ("/")
