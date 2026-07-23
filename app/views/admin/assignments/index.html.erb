@@ -1,17 +1,110 @@
-<h1>Admin Assignments</h1>
+<div class="mx-auto max-w-6xl space-y-8">
 
-<%= link_to "New Assignment", new_admin_assignment_path %>
+  <!-- Page Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold">Assignments</h1>
+      <p class="text-sm text-gray-500">
+        Manage assignments, requirements, and milestone structure.
+      </p>
+    </div>
 
-<ul>
+    <%= link_to "New Assignment",
+          new_admin_assignment_path,
+          class: "rounded-lg bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800" %>
+  </div>
+
   <% @assignments.each do |assignment| %>
-    <li>
-      <%= assignment.title %>
+    <div class="rounded-xl border border-gray-200 bg-white shadow-sm">
 
-      <%= link_to "Edit", edit_admin_assignment_path(assignment) %>
+      <!-- Top Section -->
+      <div class="flex items-start justify-between p-6 border-b border-gray-200">
+        <div class="max-w-2xl">
+          <h2 class="text-lg font-semibold">
+            <%= assignment.title %>
+          </h2>
 
-      <%= link_to "Delete",
-          admin_assignment_path(assignment),
-          data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
-    </li>
+          <p class="mt-2 text-sm text-gray-600">
+            <%= assignment.description %>
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-3">
+
+          <%= link_to "Design",
+                edit_admin_assignment_path(assignment),
+                class: "rounded-lg border px-4 py-2 text-sm hover:bg-gray-50" %>
+
+          <%= link_to "Edit",
+                edit_admin_assignment_path(assignment),
+                class: "rounded-lg border px-4 py-2 text-sm hover:bg-gray-50" %>
+
+          <%= link_to "Delete",
+                admin_assignment_path(assignment),
+                data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                class: "rounded-lg border border-red-200 px-4 py-2 text-sm text-red-600 hover:bg-red-50" %>
+
+        </div>
+      </div>
+
+      <!-- Bottom Section -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-6 bg-gray-50 rounded-b-xl">
+
+        <!-- Requirements -->
+        <div>
+          <h3 class="text-xs font-semibold tracking-wider text-gray-500 uppercase">
+            Requirements
+          </h3>
+
+          <ul class="mt-4 space-y-2 text-sm text-gray-700">
+            <li>• Example requirement one</li>
+            <li>• Example requirement two</li>
+            <li>• Example requirement three</li>
+          </ul>
+        </div>
+
+        <!-- Milestones -->
+        <div class="md:col-span-2 space-y-4">
+          <h3 class="text-xs font-semibold tracking-wider text-gray-500 uppercase">
+            Milestones
+          </h3>
+
+          <div class="space-y-4">
+
+            <div class="rounded-lg border bg-white p-4">
+              <div class="flex items-center gap-3">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-black text-xs text-white">
+                  1
+                </span>
+                <h4 class="text-sm font-semibold">
+                  Project Setup & Architecture
+                </h4>
+              </div>
+              <p class="mt-2 text-xs text-gray-600">
+                Objective: Establish project foundation.
+              </p>
+            </div>
+
+            <div class="rounded-lg border bg-white p-4">
+              <div class="flex items-center gap-3">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-black text-xs text-white">
+                  2
+                </span>
+                <h4 class="text-sm font-semibold">
+                  API & Data Layer
+                </h4>
+              </div>
+              <p class="mt-2 text-xs text-gray-600">
+                Objective: Build backend and persistence.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
   <% end %>
-</ul>
+
+</div>
