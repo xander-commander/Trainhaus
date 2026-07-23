@@ -13,26 +13,26 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get "dashboard/index"
-  # Creates an admin namespace, so every route inside
-  # starts with /admin and maps to controllers inside
-  # the admin models.
-  # A namespace groups routes and controllers under a
-  # shared prefix and module.
-      
+    # Creates an admin namespace, so every route inside
+    # starts with /admin and maps to controllers inside
+    # the admin models.
+    # A namespace groups routes and controllers under a
+    # shared prefix and module.
+
     root to: "dashboard#index"
     # Sets the admin homepage route to
     # Admin::DashboardController#index
 
     resources :assignments do
-    # Create RESTful routes for assignments inside the
-    # admin namespace. A RESTful route in Rails maps
-    # HTTP verbs to standard CRUD controller actions
-    # for a resource.
+      # Create RESTful routes for assignments inside the
+      # admin namespace. A RESTful route in Rails maps
+      # HTTP verbs to standard CRUD controller actions
+      # for a resource.
 
       resources :milestones do
-      # Creates nested milestone routes under each assignment.
+        # Creates nested milestone routes under each assignment.
 
-        resources :milestone_items, only: [:create, :destroy]
+        resources :milestone_items, only: [ :create, :destroy ]
         # Creates only create and destroy routes for
         # milestone_items under each milestone.
       end
@@ -59,12 +59,12 @@ Rails.application.routes.draw do
   resources :assignments do
     # Create all standard RESTful routes for assignments:
     # (index, show, new, create, edit, update, destroy)
-    
+
     resources :milestones do
       # Creates nested RESTful routes for milestones
       # under assignments
-      
-      resources :milestone_items, only: [:create, :update, :destroy]
+
+      resources :milestone_items, only: [ :create, :update, :destroy ]
       # Creates nested routes for milestone items (create, update,
       # delete only)
     end

@@ -11,10 +11,10 @@ class Admin::BaseController < ApplicationController
 
   private
   # Marks methods below as private helper methods.
-  
+
   def require_admin
-  # Defines a method to check if the current user is an admin.
-    
+    # Defines a method to check if the current user is an admin.
+
     redirect_to root_path, alert: "Not authorized." unless current_user&.admin?
     # Redirects to homepage with an alert if the user is not an admin.
   end

@@ -5,8 +5,8 @@ class Admin::AssignmentsController < ApplicationController
   layout "admin"
 
   def index
-  # This defines an "index" action. In Rails, index usually means
-  # "show a list of things."
+    # This defines an "index" action. In Rails, index usually means
+    # "show a list of things."
 
     @assignments = Assignment.all
     # This gets all records from the Assignments table in the DB.
