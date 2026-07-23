@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   # Creates helper method dashboard_path
 
   namespace :admin do
+    get "dashboard/index"
   # Creates an admin namespace, so every route inside
   # starts with /admin and maps to controllers inside
   # the admin models.
