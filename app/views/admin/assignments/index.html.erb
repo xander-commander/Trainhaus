@@ -10,8 +10,8 @@
     </div>
 
     <%= link_to "New Assignment",
-          new_admin_assignment_path,
-          class: "rounded-lg bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800" %>
+      new_admin_assignment_path,
+      class: "rounded-lg bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800" %>
   </div>
 
   <% @assignments.each do |assignment| %>
@@ -33,17 +33,17 @@
         <div class="flex items-center gap-3">
 
           <%= link_to "Design",
-                edit_admin_assignment_path(assignment),
-                class: "rounded-lg border px-4 py-2 text-sm hover:bg-gray-50" %>
+            edit_admin_assignment_path(assignment),
+            class: "rounded-lg border px-4 py-2 text-sm hover:bg-gray-50" %>
 
           <%= link_to "Edit",
-                edit_admin_assignment_path(assignment),
-                class: "rounded-lg border px-4 py-2 text-sm hover:bg-gray-50" %>
+            edit_admin_assignment_path(assignment),
+            class: "rounded-lg border px-4 py-2 text-sm hover:bg-gray-50" %>
 
           <%= link_to "Delete",
-                admin_assignment_path(assignment),
-                data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
-                class: "rounded-lg border border-red-200 px-4 py-2 text-sm text-red-600 hover:bg-red-50" %>
+            admin_assignment_path(assignment),
+            data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+            class: "rounded-lg border border-red-200 px-4 py-2 text-sm text-red-600 hover:bg-red-50" %>
 
         </div>
       </div>
@@ -57,11 +57,18 @@
             Requirements
           </h3>
 
-          <ul class="mt-4 space-y-2 text-sm text-gray-700">
-            <li>• Example requirement one</li>
-            <li>• Example requirement two</li>
-            <li>• Example requirement three</li>
-          </ul>
+          <% if assignment.requirements.present? %>
+            <ul class="mt-4 space-y-2 text-sm text-gray-700 list-disc list-outside pl-6 marker:text-gray-400">
+              <% assignment.requirements.split("\n").each do |req| %>
+                <% next if req.strip.blank? %>
+                <li><%= req.strip %></li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="mt-4 text-sm text-gray-400">
+              No requirements added.
+            </p>
+          <% end %>
         </div>
 
         <!-- Milestones -->

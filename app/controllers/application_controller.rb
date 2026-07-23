@@ -6,36 +6,33 @@ class ApplicationController < ActionController::Base
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
+
+  before_action :debug_session
+
+
+
   stale_when_importmap_changes
   # Changes to the importmap will invalidate the etag for HTML responses
+
+
+  private
+
+  def debug_session
+    Rails.logger.debug "USER: #{current_user&.id}"
+    Rails.logger.debug "SESSION ID: #{request.session.id}"
+  end
 
   protected
   # Devise requires this method to be protected.
 
-  # After user logs in
+
   def after_sign_in_path_for(resource)
-    # Overrides Devise default redirect after login.
-    # It runs automatically after successful login.
-    # "resource" represents the logged-in user.
-
-    if resource.projects.exists?
-      # Checks if the user has at least one project.
-      # Uses an efficient SQL EXISTS query.
-      # Does not load full project records.
-
+    if resource.admin?
+      admin_root_path
+    elsif resource.projects.exists?
       dashboard_path
-      # Redirects to the dashboard page.
-      # Only runs if user has current project.
-
     else
-      # Runs if the user has no projects.
-      # Means they haven't selected an assignment yet.
-      # Handles first-time login case.
-
       assignments_path
-      # Redirects to assignments page.
-      # Allows user to choose a project.
-      # Keeps onboarding flow clean.
     end
   end
 
@@ -49,23 +46,5 @@ class ApplicationController < ActionController::Base
     # Sends new users to assignments page
     # Begins onboarding flow immediately.
     # Avoids empty dashboard confusion.
-  end
-
-  def after_sign_in_path_for(resource)
-  # Overrides Devise's method to customize where users
-    # go after signing in.
-    
-    if resource.admin?
-    # Checks if the signed-in user (resource) has admin privileges.
-      
-      admin_root_path
-      # If admin, redirect to the admin dashboard.
-    
-    else
-    # Otherwise, for regular users...
-      
-      dashboard_path
-      # Redirect to the regular user dashboard
-    end
   end
 end
