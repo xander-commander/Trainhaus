@@ -6,7 +6,7 @@ class Admin::BaseController < ApplicationController
   # Ensures the user is logged in before accessing any
   # admin page.
 
-  before_action: require_admin
+  before_action :require_admin
   # Ensures the user is an admin before accessing any admin page.
 
   private
