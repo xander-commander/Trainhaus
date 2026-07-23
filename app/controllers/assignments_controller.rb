@@ -1,4 +1,4 @@
-class AssignmentsController < ApplicationController
+class AssignmentsController < Admin::BaseController
   before_action :authenticate_user!
   # "before_action is a Rails hook.
   # A hook is a point where Rails runs your code
