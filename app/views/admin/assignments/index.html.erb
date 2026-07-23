@@ -1,0 +1,17 @@
+<h1>Admin Assignments</h1>
+
+<%= link_to "New Assignment", new_admin_assignment_path %>
+
+<ul>
+  <% @assignments.each do |assignment| %>
+    <li>
+      <%= assignment.title %>
+
+      <%= link_to "Edit", edit_admin_assignment_path(assignment) %>
+
+      <%= link_to "Delete",
+          admin_assignment_path(assignment),
+          data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+    </li>
+  <% end %>
+</ul>
