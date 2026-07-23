@@ -50,4 +50,22 @@ class ApplicationController < ActionController::Base
     # Begins onboarding flow immediately.
     # Avoids empty dashboard confusion.
   end
+
+  def after_sign_in_path_for(resource)
+  # Overrides Devise's method to customize where users
+    # go after signing in.
+    
+    if resource.admin?
+    # Checks if the signed-in user (resource) has admin privileges.
+      
+      admin_root_path
+      # If admin, redirect to the admin dashboard.
+    
+    else
+    # Otherwise, for regular users...
+      
+      dashboard_path
+      # Redirect to the regular user dashboard
+    end
+  end
 end
