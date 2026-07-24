@@ -2,16 +2,28 @@ class Admin::AssignmentsController < Admin::BaseController
   layout "admin"
 
   def index
-    # Makes all saved assignments available to the assignment list page.
+    # Makes all saved assignments available to the assignment
+    # list page.
     @assignments = Assignment.all
   end
 
   def new
-    # Builds unsaved records so the form starts with one milestone and one item.
+    # Builds unsaved records so the form starts with one
+    # milestone and one item.
+    
     @assignment = current_user.assignments.new
+    # Creates new unsaved assignment belonging to logged-in
+    # user.
 
     milestone = @assignment.milestones.build
+    # Creates a new unsaved milestone connected to the
+    # assignment.
+
     milestone.milestone_items.build
+    # Creates a new unsaved item connected to the milestone.
+    
+    # .build creates a new Ruby object connected to its parent,
+    # but it doesn't save it to the DB yet.
   end
 
   def create
