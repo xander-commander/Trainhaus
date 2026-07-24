@@ -1,0 +1,165 @@
+<div class="mx-auto max-w-5xl space-y-8">
+
+  <!-- Back link -->
+  <%= link_to admin_assignments_path,
+      class: "inline-flex items-center text-sm text-gray-500 hover:text-gray-800" do %>
+    ← Back to assignments
+  <% end %>
+
+  <!-- Header -->
+  <div>
+    <h1 class="text-2xl font-semibold text-gray-900">
+      New Assignment
+    </h1>
+    <p class="mt-1 text-sm text-gray-500">
+      Create a new assignment with requirements and milestone structure.
+    </p>
+  </div>
+
+  <%= form_with model: @assignment,
+                url: admin_assignments_path,
+                local: true,
+                class: "space-y-6" do |f| %>
+
+    <!-- Basic Info -->
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
+
+      <div class="space-y-1">
+        <%= f.label :title, class: "text-sm font-medium text-gray-700" %>
+        <%= f.text_field :title,
+          placeholder: "Assignment title",
+          class: "w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:border-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-200" %>
+      </div>
+
+      <div class="space-y-1">
+        <%= f.label :description, class: "text-sm font-medium text-gray-700" %>
+        <%= f.text_area :description,
+          rows: 3,
+          placeholder: "Short description of the assignment",
+          class: "w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:border-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-200" %>
+      </div>
+
+      <div class="space-y-1">
+        <%= f.label :design_link, "Design link", class: "text-sm font-medium text-gray-700" %>
+        <%= f.text_field :design_link,
+          placeholder: "https://...",
+          class: "w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:border-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-200" %>
+      </div>
+
+    </div>
+
+    <!-- Requirements -->
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
+
+      <h3 class="text-sm font-semibold text-gray-900">
+        Requirements
+      </h3>
+
+      <div class="space-y-2">
+
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            placeholder="Requirement 1"
+            class="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-200"
+          />
+          <button type="button"
+            class="text-gray-400 hover:text-red-500 text-sm">
+            ×
+          </button>
+        </div>
+
+      </div>
+
+      <button type="button"
+        class="inline-flex items-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">
+        + Add requirement
+      </button>
+
+    </div>
+
+    <!-- Milestones -->
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-6">
+
+      <h3 class="text-sm font-semibold text-gray-900">
+        Milestones
+      </h3>
+
+      <!-- Milestone 1 -->
+      <div class="rounded-xl border border-gray-200 bg-gray-50 p-5 space-y-4">
+
+        <!-- Header -->
+        <div class="flex items-center gap-3">
+          <div class="flex h-7 w-7 items-center justify-center rounded-full bg-black text-xs font-semibold text-white">
+            1
+          </div>
+
+          <input
+            type="text"
+            placeholder="Milestone 1 title"
+            class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-200"
+          />
+        </div>
+
+        <!-- Objective -->
+        <div class="space-y-1">
+          <label class="text-xs font-medium text-gray-500">
+            Objective
+          </label>
+          <textarea
+            rows="2"
+            placeholder="What this milestone achieves"
+            class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-200"
+          ></textarea>
+        </div>
+
+        <!-- Milestone Items -->
+        <div class="space-y-2">
+
+          <label class="text-xs font-medium text-gray-500">
+            Milestone Items
+          </label>
+
+          <div class="flex items-center gap-2">
+            <input
+              type="text"
+              placeholder="Item 1"
+              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-200"
+            />
+            <button type="button"
+              class="text-gray-400 hover:text-red-500 text-sm">
+              ×
+            </button>
+          </div>
+
+          <button type="button"
+            class="inline-flex items-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">
+            + Add item
+          </button>
+
+        </div>
+
+      </div>
+
+      <button type="button"
+        class="inline-flex items-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">
+        + Add milestone
+      </button>
+
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="flex justify-end gap-3 pt-2">
+
+      <%= link_to "Cancel",
+          admin_assignments_path,
+          class: "rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+
+      <%= f.submit "Create assignment",
+          class: "rounded-lg bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800" %>
+
+    </div>
+
+  <% end %>
+
+</div>

@@ -13,4 +13,28 @@ class Admin::AssignmentsController < ApplicationController
     # The @ symbol makes this variable available to the view
     # (the HTML page) so it can display the assignments.
   end
+
+  def new
+    @assignment = Assignment.new
+  end
+
+  def create
+    @assignment = Assignment.new(assignment_params)
+
+    if @assignment.save
+      redirect_to admin_assignments_path, notice: "Assignment created"
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+  
+  private
+
+  def assignment_params
+    params.require(:assignment).permit(
+      :title,
+      :description,
+      :design_link
+    )
+  end
 end
