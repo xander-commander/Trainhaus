@@ -53,13 +53,12 @@
             Requirements
             </p>
 
-            <% if @assignment.requirements.present? %>
+            <% if @assignment.requirement_list.any? %>
               <ul class="mt-4 space-y-3 text-white/75">
-                <% @assignment.requirements.split("\n").each do |req| %>
-                  <% next if req.strip.blank? %>
+                <% @assignment.requirement_list.each do |requirement| %>
                   <li class="flex gap-3 leading-7">
                     <span class="mt-2 h-2 w-2 rounded-full bg-cyan-300"></span>
-                    <span><%= req.strip %></span>
+                    <span><%= requirement %></span>
                   </li>
                 <% end %>
               </ul>

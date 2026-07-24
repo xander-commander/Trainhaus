@@ -50,12 +50,12 @@
               Requirements
             </h3>
 
-            <% if @assignment&.requirements.present? %>
+            <% if @assignment&.requirement_list&.any? %>
               <ul class="mt-3 space-y-2">
-                <% @assignment.requirements.split("\n").each do |req| %>
+                <% @assignment.requirement_list.each do |requirement| %>
                   <li class="flex items-start gap-2 text-sm text-slate-600">
                     <span class="mt-1.5 h-1 w-1 rounded-full bg-slate-300"></span>
-                    <%= req %>
+                    <%= requirement %>
                   </li>
                 <% end %>
               </ul>

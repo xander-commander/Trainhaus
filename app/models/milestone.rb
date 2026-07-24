@@ -1,10 +1,10 @@
 class Milestone < ApplicationRecord
+  # Every milestone belongs to one assignment.
   belongs_to :assignment
-  # associates this record with a single assignment
-  # (adds assignment_id foreign key)
 
+  # Removing a milestone also removes all of its milestone items.
   has_many :milestone_items, dependent: :destroy
-  # defines a one-to-many relationship and deletes
-  # all associated milestone_items when this record
-  # is destroyed
+  accepts_nested_attributes_for :milestone_items,
+    allow_destroy: true,
+    reject_if: :all_blank
 end

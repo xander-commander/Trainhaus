@@ -1,40 +1,50 @@
-class Admin::AssignmentsController < ApplicationController
-  # This creates a controller (a file that handles web requests)
-  # inside the admin section of the app.
-
+class Admin::AssignmentsController < Admin::BaseController
   layout "admin"
 
   def index
-    # This defines an "index" action. In Rails, index usually means
-    # "show a list of things."
-
+    # Makes all saved assignments available to the assignment list page.
     @assignments = Assignment.all
-    # This gets all records from the Assignments table in the DB.
-    # The @ symbol makes this variable available to the view
-    # (the HTML page) so it can display the assignments.
   end
 
   def new
-    @assignment = Assignment.new
+    # Builds unsaved records so the form starts with one milestone and one item.
+    @assignment = current_user.assignments.new
+
+    milestone = @assignment.milestones.build
+    milestone.milestone_items.build
   end
 
   def create
-    @assignment = Assignment.new(assignment_params)
+    # Building through current_user automatically gives the assignment its required user.
+    @assignment = current_user.assignments.new(assignment_params)
 
     if @assignment.save
-      redirect_to admin_assignments_path, notice: "Assignment created"
+      redirect_to admin_assignments_path,
+        notice: "Assignment created"
     else
       render :new, status: :unprocessable_entity
     end
   end
-  
+
   private
 
   def assignment_params
     params.require(:assignment).permit(
       :title,
       :description,
-      :design_link
+      :requirements,
+      :design,
+      milestones_attributes: [
+        :title,
+        :objective,
+        :_destroy,
+        {
+          milestone_items_attributes: [
+            :content,
+            :_destroy
+          ]
+        }
+      ]
     )
   end
 end

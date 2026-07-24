@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-  <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <!-- Loads Tailwind so the admin pages use the correct colors, spacing, and layout. -->
+    <%= javascript_importmap_tags %>
+    <!-- Loads Turbo and Stimulus so interactive buttons can run JavaScript. -->
   </head>
 
   <body class="bg-gray-50 text-gray-900">

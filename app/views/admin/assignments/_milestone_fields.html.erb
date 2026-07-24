@@ -1,0 +1,63 @@
+<div
+  data-nested-form-wrapper
+  data-new-record="<%= f.object.new_record? %>"
+  class="rounded-xl border border-gray-200 bg-gray-50 p-5 space-y-4"
+>
+  <%= f.hidden_field :_destroy %>
+
+  <div class="flex items-center gap-3">
+    <div
+      data-nested-form-target="number"
+      class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black text-xs font-semibold text-white"
+    ></div>
+
+    <%= f.text_field :title,
+      placeholder: "Milestone title",
+      class: "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-200" %>
+
+    <button
+      type="button"
+      data-action="nested-form#remove"
+      class="rounded-lg px-3 py-2 text-sm text-gray-400 hover:bg-red-50 hover:text-red-500"
+      aria-label="Remove milestone"
+    >
+      ×
+    </button>
+  </div>
+
+  <div class="space-y-1">
+    <%= f.label :objective, class: "text-xs font-medium text-gray-500" %>
+    <%= f.text_area :objective,
+      rows: 2,
+      placeholder: "What this milestone achieves",
+      class: "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-200" %>
+  </div>
+
+  <div
+    data-controller="nested-form"
+    data-nested-form-placeholder-value="NEW_ITEM"
+    class="space-y-3"
+  >
+    <p class="text-xs font-medium text-gray-500">Milestone Items</p>
+
+    <template data-nested-form-target="template">
+      <%= f.fields_for :milestone_items, MilestoneItem.new, child_index: "NEW_ITEM" do |item_fields| %>
+        <%= render "milestone_item_fields", f: item_fields %>
+      <% end %>
+    </template>
+
+    <div data-nested-form-target="container" class="space-y-2">
+      <%= f.fields_for :milestone_items do |item_fields| %>
+        <%= render "milestone_item_fields", f: item_fields %>
+      <% end %>
+    </div>
+
+    <button
+      type="button"
+      data-action="nested-form#add"
+      class="inline-flex items-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+    >
+      + Add item
+    </button>
+  </div>
+</div>
