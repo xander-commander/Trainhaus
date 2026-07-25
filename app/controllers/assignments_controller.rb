@@ -11,7 +11,7 @@ class AssignmentsController < ApplicationController
   # If a user is not logged in, Rails will redirect them
   # to the login page automatically.
 
-  before_action :set_assignment, only: [ :show, :start]
+  before_action :set_assignment, only: [ :show, :start ]
   # Loads the selected assignment before showing or starting it.
 
   def index

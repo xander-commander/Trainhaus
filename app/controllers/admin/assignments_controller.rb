@@ -10,7 +10,7 @@ class Admin::AssignmentsController < Admin::BaseController
   def new
     # Builds unsaved records so the form starts with one
     # milestone and one item.
-    
+
     @assignment = current_user.assignments.new
     # Creates new unsaved assignment belonging to logged-in
     # user.
@@ -21,7 +21,7 @@ class Admin::AssignmentsController < Admin::BaseController
 
     milestone.milestone_items.build
     # Creates a new unsaved item connected to the milestone.
-    
+
     # .build creates a new Ruby object connected to its parent,
     # but it doesn't save it to the DB yet.
   end
@@ -33,7 +33,7 @@ class Admin::AssignmentsController < Admin::BaseController
     if @assignment.save
       redirect_to admin_assignments_path,
         notice: "Assignment created"
-        # Sends the user to the assignment list & displays a success message.
+    # Sends the user to the assignment list & displays a success message.
     else
       # Runs when Rails cannot save the assignment.
 
@@ -69,35 +69,3 @@ class Admin::AssignmentsController < Admin::BaseController
     )
   end
 end
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
