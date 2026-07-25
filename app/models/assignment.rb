@@ -1,6 +1,5 @@
 class Assignment < ApplicationRecord
   belongs_to :user
-
   # Removing an assignment also removes the milestones that belong to it.
   has_many :milestones, dependent: :destroy
   accepts_nested_attributes_for :milestones, allow_destroy: true, reject_if: :all_blank

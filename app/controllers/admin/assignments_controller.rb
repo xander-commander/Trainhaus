@@ -33,15 +33,24 @@ class Admin::AssignmentsController < Admin::BaseController
     if @assignment.save
       redirect_to admin_assignments_path,
         notice: "Assignment created"
+        # Sends the user to the assignment list & displays a success message.
     else
+      # Runs when Rails cannot save the assignment.
+
       render :new, status: :unprocessable_entity
+      # Shows the form again with errors and returns an HTTP 422 status.
     end
   end
 
   private
 
   def assignment_params
+    # Creates a method that controls which form information Rails is allowed to use.
+
     params.require(:assignment).permit(
+      # Requires the submitted form to contain an assignment section, then starts
+      # the allowed-fields list.
+
       :title,
       :description,
       :requirements,
@@ -60,3 +69,35 @@ class Admin::AssignmentsController < Admin::BaseController
     )
   end
 end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
