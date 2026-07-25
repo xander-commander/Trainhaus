@@ -12,7 +12,7 @@ class ApplicationController < ActionController::Base
 
 
   stale_when_importmap_changes
-  # Changes to the importmap will invalidate the etag for HTML responses
+  # Changes to the importmap will invalidate the etag for HTML responses.
 
 
   private
@@ -36,15 +36,17 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  # After user signs up
-  def after_sign_up_path_for(resource)
-    # This overrides Devise's signup redirect.
-    # Always runs after successful registration.
-    # Resource again represents the new user.
+  def after_sign_up_path_for(_resource)
+    # Custom signup redirect method.  
+    # Defines where Devise sends a user after successful registration.
 
-    assignment_path
-    # Sends new users to assignments page
-    # Begins onboarding flow immediately.
-    # Avoids empty dashboard confusion.
+    # This overrides Devise's signup redirect.
+    # It runs after a user successfully creates an account.
+    # _resource represents the newly registered user.
+    # The underscore shows that Devise provides this value,
+    # but this method doesn't use it.
+
+    assignments_path
+    # Sends new user to list of available assignments.
   end
 end
