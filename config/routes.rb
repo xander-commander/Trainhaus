@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   # Creates helper method dashboard_path
 
   namespace :admin do
+    # Place these pages under the /admin URL.
     get "dashboard/index"
     # Creates an admin namespace, so every route inside
     # starts with /admin and maps to controllers inside
@@ -23,7 +24,7 @@ Rails.application.routes.draw do
     # Sets the admin homepage route to
     # Admin::DashboardController#index
 
-    resources :assignments do
+    resources :assignments, only [:index, :new, :create] do
       # Create RESTful routes for assignments inside the
       # admin namespace. A RESTful route in Rails maps
       # HTTP verbs to standard CRUD controller actions
@@ -56,27 +57,15 @@ Rails.application.routes.draw do
     # Changes default /users/sign_up to /apply.
   }
 
-  resources :assignments do
-    # Create all standard RESTful routes for assignments:
-    # (index, show, new, create, edit, update, destroy)
-
-    resources :milestones do
-      # Creates nested RESTful routes for milestones
-      # under assignments
-
-      resources :milestone_items, only: [ :create, :update, :destroy ]
-      # Creates nested routes for milestone items (create, update,
-      # delete only)
-    end
+  resources :assignments, only: [:index, :show] do
+    # Creates only the routes regular users need.
 
     member do
       # "member" means this route works on a single
       # assignment and requires an :id in the URL.
 
       post :start
-      # Create a POST route called "start"
-      # for a specific assignment.
-      # Example URL: POST /assignments/1/start
+      # Lets a user start the selected assignment.
     end
   end
 
