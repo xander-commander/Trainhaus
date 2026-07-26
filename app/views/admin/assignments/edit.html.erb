@@ -1,0 +1,138 @@
+<div class="mx-auto max-w-7xl space-y-6">
+  <!-- Keeps the edit page centered and limits how wide it can become. -->
+
+  <%= link_to admin_assignments_path,
+    class: "inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900" do %>
+    <!-- Creates a link back to the admin assignment list. -->
+    ← Back to assignments
+  <% end %>
+  <!-- Ends the back-link block. -->
+
+  <div>
+    <!-- Groups the page title and subtitle. -->
+    <h1 class="text-2xl font-semibold tracking-tight text-gray-900">
+      Edit Assignment
+    </h1>
+    <p class="mt-1 text-sm text-gray-500">
+      Update <%= @assignment.title %>, its requirements, and its milestones.
+    </p>
+  </div>
+
+  <%= form_with model: [ :admin, @assignment ],
+    local: true,
+    class: "space-y-6" do |f| %>
+    <!-- Builds a form that sends changes to Admin::AssignmentsController#update. -->
+
+    <% if @assignment.errors.any? %>
+      <!-- Checks whether Rails found any invalid assignment information. -->
+      <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <p class="font-medium">Please fix the following:</p>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <% @assignment.errors.full_messages.each do |message| %>
+            <!-- Repeats once for every validation error. -->
+            <li><%= message %></li>
+          <% end %>
+          <!-- Ends the validation-error loop. -->
+        </ul>
+      </div>
+    <% end %>
+    <!-- Ends the validation-error section. -->
+
+    <div class="space-y-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <!-- Holds the assignment's main information. -->
+      <div class="space-y-1.5">
+        <%= f.label :title, class: "text-sm font-medium text-gray-900" %>
+        <!-- Creates a label connected to the title field. -->
+        <%= f.text_field :title,
+          placeholder: "Assignment title",
+          class: "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-300" %>
+        <!-- Shows the saved title and lets the admin change it. -->
+      </div>
+
+      <div class="space-y-1.5">
+        <%= f.label :description, class: "text-sm font-medium text-gray-900" %>
+        <!-- Creates a label connected to the description field. -->
+        <%= f.text_area :description,
+          rows: 3,
+          placeholder: "Short description of the assignment",
+          class: "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-300" %>
+        <!-- Shows the saved description and lets the admin change it. -->
+      </div>
+
+      <div class="space-y-1.5">
+        <%= f.label :design, "Design link", class: "text-sm font-medium text-gray-900" %>
+        <!-- Creates a label connected to the design field. -->
+        <%= f.text_field :design,
+          placeholder: "https://...",
+          class: "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-300" %>
+        <!-- Shows the saved design link and lets the admin change it. -->
+      </div>
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <!-- Holds the assignment requirements. -->
+      <h3 class="text-sm font-semibold text-gray-900">Requirements</h3>
+      <div class="space-y-1.5">
+        <%= f.label :requirements, "One requirement per line",
+          class: "text-xs font-medium text-gray-500" %>
+        <!-- Explains how Rails will separate the requirements. -->
+        <%= f.text_area :requirements,
+          rows: 6,
+          placeholder: "Enter one requirement per line",
+          class: "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-300" %>
+        <!-- Shows the saved requirements and keeps each line as one bullet point. -->
+      </div>
+    </div>
+
+    <div
+      data-controller="nested-form"
+      data-nested-form-placeholder-value="NEW_MILESTONE"
+      class="space-y-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+    >
+      <!-- Connects this milestone section to the reusable Stimulus controller. -->
+      <h3 class="text-sm font-semibold text-gray-900">Milestones</h3>
+
+      <template data-nested-form-target="template">
+        <!-- Stores a hidden blank milestone that JavaScript can copy. -->
+        <%= f.fields_for :milestones, Milestone.new, child_index: "NEW_MILESTONE" do |milestone_fields| %>
+          <!-- Builds Rails field names for a new milestone. -->
+          <%= render "milestone_fields", f: milestone_fields %>
+          <!-- Uses the shared milestone design and behavior. -->
+        <% end %>
+        <!-- Ends the blank milestone fields. -->
+      </template>
+
+      <div data-nested-form-target="container" class="space-y-4">
+        <!-- Holds all saved and newly added milestones. -->
+        <%= f.fields_for :milestones do |milestone_fields| %>
+          <!-- Repeats once for every saved milestone. -->
+          <%= render "milestone_fields", f: milestone_fields %>
+          <!-- Shows the saved milestone and its milestone items. -->
+        <% end %>
+        <!-- Ends the saved-milestone loop. -->
+      </div>
+
+      <button
+        type="button"
+        data-action="nested-form#add"
+        class="inline-flex items-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+      >
+        <!-- Runs the Stimulus add method without submitting the form. -->
+        + Add milestone
+      </button>
+    </div>
+
+    <div class="flex items-center justify-end gap-2">
+      <!-- Holds the cancel and save buttons. -->
+      <%= link_to "Cancel",
+        admin_assignments_path,
+        class: "inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900" %>
+      <!-- Returns to the assignment list without saving changes. -->
+
+      <%= f.submit "Save changes",
+        class: "inline-flex cursor-pointer items-center rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800" %>
+      <!-- Submits the form to update the assignment. -->
+    </div>
+  <% end %>
+  <!-- Ends the Rails edit form. -->
+</div>
