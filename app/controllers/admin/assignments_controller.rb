@@ -33,7 +33,7 @@ class Admin::AssignmentsController < Admin::BaseController
     if @assignment.save
       redirect_to admin_assignments_path,
         notice: "Assignment created"
-    # Sends the user to the assignment list & displays a success message.
+      # Sends the user to the assignment list & displays a success message.
     else
       # Runs when Rails cannot save the assignment.
 
@@ -56,73 +56,59 @@ class Admin::AssignmentsController < Admin::BaseController
 
       redirect_to admin_assignments_path, notice: "Assignment updated"
       # Returns to the admin assignment list & displays a success message.
-    
+
     else
       # Runs when Rails cannot update the assignment.
 
       render :edit, status: :unprocessable_entity
       # Shows the edit form again with validation errors.
-  end
+    end
 
-  def destroy
-    # Starts the delete action.
+    def destroy
+      # Starts the delete action.
 
-    @assignment.destroy
-    # Deletes the assignment & its connected milestones & items.
-    
-    redirect_to admin_assignments_path, notice: "Assignment deleted", status: :see_other
-    # Returns to the assignment list using the correct response for a deletion.
-    # :see_other after deletion, tell browser to stop deleting & go view this page.
-  end
+      @assignment.destroy
+      # Deletes the assignment & its connected milestones & items.
 
-  private
+      redirect_to admin_assignments_path, notice: "Assignment deleted", status: :see_other
+      # Returns to the assignment list using the correct response for a deletion.
+      # :see_other after deletion, tell browser to stop deleting & go view this page.
+    end
 
-  def assignment_params
-    # Creates a method that controls which form information Rails is allowed to use.
+    private
 
-    params.require(:assignment).permit(
-      # Requires the submitted form to contain an assignment section, then starts
-      # the allowed-fields list.
+    def assignment_params
+      # Creates a method that controls which form information Rails is allowed to use.
 
-      :title,
-      :description,
-      :requirements,
-      :design,
-      milestones_attributes: [
-        :id,
+      params.require(:assignment).permit(
+        # Requires the submitted form to contain an assignment section, then starts
+        # the allowed-fields list.
+
         :title,
-        :objective,
-        :_destroy,
-        {
-          milestone_items_attributes: [
-            :id,
-            :content,
-            :_destroy
-          ]
-        }
-      ]
-    )
-  end
-  
-  def set_assignment
-    # Creates a private method for finding one assignment.
+        :description,
+        :requirements,
+        :design,
+        milestones_attributes: [
+          :id,
+          :title,
+          :objective,
+          :_destroy,
+          {
+            milestone_items_attributes: [
+              :id,
+              :content,
+              :_destroy
+            ]
+          }
+        ]
+      )
+    end
 
-    @assignment = Assignment.find(params[:id])
+    def set_assignment
+      # Creates a private method for finding one assignment.
+
+      @assignment = Assignment.find(params[:id])
       # Finds the assignment whose ID appears in the URL.
+    end
   end
 end
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
