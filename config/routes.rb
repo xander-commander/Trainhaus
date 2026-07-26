@@ -24,20 +24,8 @@ Rails.application.routes.draw do
     # Sets the admin homepage route to
     # Admin::DashboardController#index
 
-    resources :assignments, only [:index, :new, :create] do
-      # Create RESTful routes for assignments inside the
-      # admin namespace. A RESTful route in Rails maps
-      # HTTP verbs to standard CRUD controller actions
-      # for a resource.
-
-      resources :milestones do
-        # Creates nested milestone routes under each assignment.
-
-        resources :milestone_items, only: [ :create, :destroy ]
-        # Creates only create and destroy routes for
-        # milestone_items under each milestone.
-      end
-    end
+    resources :assignments, only: [ :index, :new, :create ]
+    # Creates only the admin assignment routes for listing and creating assignments.
   end
 
   # Defines the root path route ("/")
