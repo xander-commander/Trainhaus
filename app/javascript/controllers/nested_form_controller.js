@@ -12,7 +12,8 @@ export default class extends Controller {
     event.preventDefault()
 
     // Rails needs a different index for every new nested record.
-    const uniqueIndex = `${Date.now()}_${Math.floor(Math.random() * 100000)}`
+    const uniqueIndex = `${Date.now()}${Math.floor(Math.random() * 100000)}`
+    // Creates an all-number ID because Rails accepts numbered nested form rows.
     const fields = this.templateTarget.innerHTML.replaceAll(
       this.placeholderValue,
       uniqueIndex
