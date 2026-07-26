@@ -24,8 +24,8 @@ Rails.application.routes.draw do
     # Sets the admin homepage route to
     # Admin::DashboardController#index
 
-    resources :assignments, only: [ :index, :new, :create ]
-    # Creates only the admin assignment routes for listing and creating assignments.
+    resources :assignments, only: [ :index, :new, :create, :edit, :update, :destroy]
+    # Allows admins to create, edit, update, and delete assignments.
   end
 
   # Defines the root path route ("/")
@@ -45,12 +45,11 @@ Rails.application.routes.draw do
     # Changes default /users/sign_up to /apply.
   }
 
-  resources :assignments, only: [ :index, :new, :create, :edit, :update, :destroy ] do
-    # Creates routes for listing, creating, editing, updating, and deleting assignments.
+  resources :assignments, only: [:index, :show] do
+    # Allows regular users to list and view assignments.
 
     member do
-      # "member" means this route works on a single
-      # assignment and requires an :id in the URL.
+      # Starts routes for one specific assignment.
 
       post :start
       # Lets a user start the selected assignment.
