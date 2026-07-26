@@ -1,6 +1,9 @@
 class Admin::AssignmentsController < Admin::BaseController
   layout "admin"
 
+  before_action :set_assigment, only: [:edit, :update, :destroy]
+  # Loads the selected assignment before editing, updating, or deleting it.
+
   def index
     # Makes all saved assignments available to the assignment
     # list page.
@@ -63,6 +66,7 @@ class Admin::AssignmentsController < Admin::BaseController
       render :edit, status: :unprocessable_entity
       # Shows the edit form again with validation errors.
     end
+  end
 
     def destroy
       # Starts the delete action.
