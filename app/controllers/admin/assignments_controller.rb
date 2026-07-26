@@ -1,7 +1,7 @@
 class Admin::AssignmentsController < Admin::BaseController
   layout "admin"
 
-  before_action :set_assigment, only: [:edit, :update, :destroy]
+  before_action :set_assignment, only: [ :edit, :update, :destroy ]
   # Loads the selected assignment before editing, updating, or deleting it.
 
   def index
@@ -68,51 +68,50 @@ class Admin::AssignmentsController < Admin::BaseController
     end
   end
 
-    def destroy
-      # Starts the delete action.
+  def destroy
+    # Starts the delete action.
 
-      @assignment.destroy
-      # Deletes the assignment & its connected milestones & items.
+    @assignment.destroy
+    # Deletes the assignment & its connected milestones & items.
 
-      redirect_to admin_assignments_path, notice: "Assignment deleted", status: :see_other
-      # Returns to the assignment list using the correct response for a deletion.
-      # :see_other after deletion, tell browser to stop deleting & go view this page.
-    end
+    redirect_to admin_assignments_path, notice: "Assignment deleted", status: :see_other
+    # Returns to the assignment list using the correct response for a deletion.
+    # :see_other after deletion, tell browser to stop deleting & go view this page.
+  end
 
-    private
+  private
 
-    def assignment_params
-      # Creates a method that controls which form information Rails is allowed to use.
+  def assignment_params
+    # Creates a method that controls which form information Rails is allowed to use.
 
-      params.require(:assignment).permit(
-        # Requires the submitted form to contain an assignment section, then starts
-        # the allowed-fields list.
+    params.require(:assignment).permit(
+      # Requires the submitted form to contain an assignment section, then starts
+      # the allowed-fields list.
 
+      :title,
+      :description,
+      :requirements,
+      :design,
+      milestones_attributes: [
+        :id,
         :title,
-        :description,
-        :requirements,
-        :design,
-        milestones_attributes: [
-          :id,
-          :title,
-          :objective,
-          :_destroy,
-          {
-            milestone_items_attributes: [
-              :id,
-              :content,
-              :_destroy
-            ]
-          }
-        ]
-      )
-    end
+        :objective,
+        :_destroy,
+        {
+          milestone_items_attributes: [
+            :id,
+            :content,
+            :_destroy
+          ]
+        }
+      ]
+    )
+  end
 
-    def set_assignment
-      # Creates a private method for finding one assignment.
+  def set_assignment
+    # Creates a private method for finding one assignment.
 
-      @assignment = Assignment.find(params[:id])
-      # Finds the assignment whose ID appears in the URL.
-    end
+    @assignment = Assignment.find(params[:id])
+    # Finds the assignment whose ID appears in the URL.
   end
 end
