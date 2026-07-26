@@ -45,8 +45,8 @@ Rails.application.routes.draw do
     # Changes default /users/sign_up to /apply.
   }
 
-  resources :assignments, only: [:index, :show] do
-    # Creates only the routes regular users need.
+  resources :assignments, only: [:index, :new, :create, :edit, :update, :destroy] do.
+    # Creates routes for listing, creating, editing, updating, and deleting assignments.
 
     member do
       # "member" means this route works on a single
