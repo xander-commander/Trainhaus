@@ -42,6 +42,39 @@ class Admin::AssignmentsController < Admin::BaseController
     end
   end
 
+  def edit
+    # Starts the edit action.
+    # set_assignment already loaded the assignment.
+    # Rails automatically displays app/views/admin/assignments/edit.html.erb
+  end
+
+  def update
+    # Starts the update action after the edit form is submitted.
+
+    if @assignment.update(assignment_params)
+      # Tries to update the assignment using the allowed form info.
+
+      redirect_to admin_assignments_path, notice: "Assignment updated"
+      # Returns to the admin assignment list & displays a success message.
+    
+    else
+      # Runs when Rails cannot update the assignment.
+
+      render :edit, status: :unprocessable_entity
+      # Shows the edit form again with validation errors.
+  end
+
+  def destroy
+    # Starts the delete action.
+
+    @assignment.destroy
+    # Deletes the assignment & its connected milestones & items.
+    
+    redirect_to admin_assignments_path, notice: "Assignment deleted", status: :see_other
+    # Returns to the assignment list using the correct response for a deletion.
+    # :see_other after deletion, tell browser to stop deleting & go view this page.
+  end
+
   private
 
   def assignment_params
@@ -56,11 +89,13 @@ class Admin::AssignmentsController < Admin::BaseController
       :requirements,
       :design,
       milestones_attributes: [
+        :id,
         :title,
         :objective,
         :_destroy,
         {
           milestone_items_attributes: [
+            :id,
             :content,
             :_destroy
           ]
@@ -68,4 +103,26 @@ class Admin::AssignmentsController < Admin::BaseController
       ]
     )
   end
+  
+  def set_assignment
+    # Creates a private method for finding one assignment.
+
+    @assignment = Assignment.find(params[:id])
+      # Finds the assignment whose ID appears in the URL.
+  end
 end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

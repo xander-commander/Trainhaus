@@ -37,7 +37,7 @@ class ApplicationController < ActionController::Base
   end
 
   def after_sign_up_path_for(_resource)
-    # Custom signup redirect method.  
+    # Custom signup redirect method.
     # Defines where Devise sends a user after successful registration.
 
     # This overrides Devise's signup redirect.
