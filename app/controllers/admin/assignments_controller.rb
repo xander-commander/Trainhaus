@@ -1,13 +1,21 @@
 class Admin::AssignmentsController < Admin::BaseController
   layout "admin"
 
-  before_action :set_assignment, only: [ :edit, :update, :destroy ]
-  # Loads the selected assignment before editing, updating, or deleting it.
+  before_action :set_assignment, only: [:show, :edit, :update, :destroy]
+  # Loads the selected assignment before showing, editing, updating,
+  # or deleting it.
 
   def index
     # Makes all saved assignments available to the assignment
     # list page.
-    @assignments = Assignment.all
+    @assignments = Assignment.includes(:milestones).order(created_at: :desc)
+    # Loads assignments & their milestones together, w/ newest first.
+  end
+
+  def show
+    # Starts the action for viewing one complete assignment.
+    # set_assignment already loaded the assignment.
+    # Rails will display app/views/admin/assignments/show.html.erb
   end
 
   def new
@@ -111,7 +119,7 @@ class Admin::AssignmentsController < Admin::BaseController
   def set_assignment
     # Creates a private method for finding one assignment.
 
-    @assignment = Assignment.find(params[:id])
-    # Finds the assignment whose ID appears in the URL.
+    @assignment = Assignment.includes(milestones: :milestone_items).find(params[:id])
+    # Loads the assignment, its milestones, and all milestone items together.
   end
 end

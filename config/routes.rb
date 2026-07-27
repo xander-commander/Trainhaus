@@ -24,7 +24,7 @@ Rails.application.routes.draw do
     # Sets the admin homepage route to
     # Admin::DashboardController#index
 
-    resources :assignments, only: [ :index, :new, :create, :edit, :update, :destroy ]
+    resources :assignments, only: [ :index, :show, :new, :create, :edit, :update, :destroy ]
     # Allows admins to create, edit, update, and delete assignments.
   end
 
