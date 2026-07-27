@@ -30,7 +30,12 @@
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex items-center gap-3">
+        <div
+          class="flex items-center gap-3"
+          data-controller="delete-confirmation"
+          data-delete-confirmation-name-value="<%= assignment.title %>"
+        >
+          <!-- Connects this assignment's buttons to its confirmation modal. -->
 
           <%= link_to "Design",
             assignment.design, target: "_blank", rel: "noopener noreferrer",
@@ -40,10 +45,124 @@
             edit_admin_assignment_path(assignment),
             class: "rounded-lg border px-4 py-2 text-sm hover:bg-gray-50" %>
 
-          <%= link_to "Delete",
-            admin_assignment_path(assignment),
-            data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
-            class: "rounded-lg border border-red-200 px-4 py-2 text-sm text-red-600 hover:bg-red-50" %>
+          <button
+            type="button"
+            data-action="delete-confirmation#open"
+            class="rounded-lg border border-red-200 px-4 py-2 text-sm text-red-600 hover:bg-red-50"
+          >
+            <!-- Opens the custom modal without deleting the assignment. -->
+            Delete
+          </button>
+          <!-- Ends the button that opens the confirmation modal. -->
+
+          <dialog
+            data-delete-confirmation-target="dialog"
+            aria-labelledby="delete-assignment-title-<%= assignment.id %>"
+            class="m-auto w-full max-w-md rounded-xl border border-gray-200 bg-white p-0 shadow-xl backdrop:bg-black/50"
+          >
+            <!-- Creates a real modal on top of the admin assignments page. -->
+            <div class="space-y-5 p-6">
+              <!-- Adds spacing around the modal's content. -->
+              <div data-delete-confirmation-target="warningStep" class="space-y-5">
+                <!-- Shows the first safety question before the typing step. -->
+                <h2
+                  id="delete-assignment-title-<%= assignment.id %>"
+                  class="text-lg font-semibold text-gray-900"
+                >
+                  Are you sure?
+                </h2>
+                <!-- Asks the admin to confirm that deletion is intentional. -->
+
+                <p class="text-sm text-gray-600">
+                  This permanently deletes the assignment, its milestones, and its milestone items.
+                </p>
+                <!-- Warns the admin about all records that will be deleted. -->
+
+                <div class="flex justify-end gap-3">
+                  <!-- Places the first-step buttons together. -->
+                  <button
+                    type="button"
+                    data-action="delete-confirmation#close"
+                    class="rounded-lg border border-gray-200 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                  >
+                    <!-- Closes the modal without moving to the typing step. -->
+                    Cancel
+                  </button>
+                  <!-- Ends the first-step cancel button. -->
+
+                  <button
+                    type="button"
+                    data-action="delete-confirmation#showTypingStep"
+                    class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+                  >
+                    <!-- Moves to the title-typing safety step. -->
+                    Yes, continue
+                  </button>
+                  <!-- Ends the continue button. -->
+                </div>
+                <!-- Ends the first-step buttons. -->
+              </div>
+              <!-- Ends the first safety step. -->
+
+              <div data-delete-confirmation-target="typingStep" class="hidden space-y-5">
+                <!-- Hides the title-typing step until the admin continues. -->
+                <div class="space-y-2">
+                  <!-- Groups the confirmation instructions and text field. -->
+                  <h2 class="text-lg font-semibold text-gray-900">
+                    Confirm permanent deletion
+                  </h2>
+                  <!-- Explains that this is the final deletion step. -->
+
+                  <label
+                    for="delete-assignment-input-<%= assignment.id %>"
+                    class="block text-sm text-gray-700"
+                  >
+                    Type
+                    <span class="font-semibold">delete <%= assignment.title %></span>
+                    to confirm.
+                  </label>
+                  <!-- Shows the exact delete phrase the admin must type. -->
+
+                  <input
+                    id="delete-assignment-input-<%= assignment.id %>"
+                    type="text"
+                    autocomplete="off"
+                    data-delete-confirmation-target="input"
+                    data-action="input->delete-confirmation#check"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-200"
+                  >
+                  <!-- Checks the typed title whenever the input changes. -->
+                </div>
+                <!-- Ends the confirmation-input section. -->
+
+                <div class="flex justify-end gap-3">
+                  <!-- Places the final cancel and delete buttons together. -->
+                  <button
+                    type="button"
+                    data-action="delete-confirmation#close"
+                    class="rounded-lg border border-gray-200 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                  >
+                    <!-- Closes the modal without deleting anything. -->
+                    Cancel
+                  </button>
+                  <!-- Ends the final cancel button. -->
+
+                  <%= button_to "Delete assignment",
+                    admin_assignment_path(assignment),
+                    method: :delete,
+                    disabled: true,
+                    data: { delete_confirmation_target: "submit" },
+                    form: { class: "inline" },
+                    class: "rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40" %>
+                  <!-- Sends the real delete request after both safety steps. -->
+                </div>
+                <!-- Ends the final modal-button section. -->
+              </div>
+              <!-- Ends the title-typing safety step. -->
+            </div>
+            <!-- Ends the modal content. -->
+          </dialog>
+          <!-- Ends the confirmation modal. -->
 
         </div>
       </div>
