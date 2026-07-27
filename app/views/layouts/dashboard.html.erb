@@ -4,6 +4,25 @@
 <head>
   <title>App Name - Dashboard</title>
 
+  <script>
+    // Runs before the browser displays the user page.
+
+    const savedTheme = window.localStorage.getItem("theme")
+    // Reads the theme previously selected in this browser.
+
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+    // Checks the device preference when no theme has been saved.
+
+    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+      // Checks whether this page should begin in dark mode.
+
+      document.documentElement.classList.add("dark")
+      // Applies dark mode before the browser paints the page.
+    }
+    // Ends the early dark-mode check.
+  </script>
+  <!-- Prevents a white flash before the user theme controller connects. -->
+
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
 
