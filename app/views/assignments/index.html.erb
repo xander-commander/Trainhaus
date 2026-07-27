@@ -39,8 +39,9 @@
 
         <% if current_user&.admin? %>
           <%= link_to "Create P",
-                new_assignment_path,
+                new_admin_assignment_path,
                 class: "w-full sm:w-auto text-center rounded-2xl border border-cyan-300/40 bg-cyan-300/15 px-5 py-2.5 text-sm font-semibold text-cyan-200 transition duration-200 hover:border-cyan-200 hover:bg-cyan-300/25 hover:text-white" %>
+          <!-- Sends admins to the existing admin assignment creation page. -->
         <% end %>
 
         <%= button_to "Logout",

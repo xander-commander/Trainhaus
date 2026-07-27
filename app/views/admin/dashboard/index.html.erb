@@ -1,63 +1,78 @@
 <div class="mb-8">
-  <h1 class="text-2xl font-semibold text-gray-900">Dashboard</h1>
-  <p class="text-sm text-gray-500 mt-1">
+  <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">Dashboard</h1>
+  <!-- Keeps the dashboard title readable in both themes. -->
+  <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
     Operational overview of your learning platform.
   </p>
 </div>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
 
-  <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-    <p class="text-3xl font-semibold text-gray-900">1,284</p>
-    <p class="text-sm font-medium text-gray-700 mt-2">Total Users</p>
-    <p class="text-xs text-gray-500 mt-1">Active this month</p>
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <!-- Changes the total-users card colors with the selected theme. -->
+    <p class="text-3xl font-semibold text-gray-900 dark:text-white"><%= @total_users %></p>
+    <!-- Displays the real number of users stored in the database. -->
+    <p class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-300">Total Users</p>
+    <!-- Keeps the total-users label readable in both themes. -->
+    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">All registered accounts</p>
+    <!-- Explains what the total-users number includes. -->
   </div>
 
-  <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-    <p class="text-3xl font-semibold text-gray-900">37</p>
-    <p class="text-sm font-medium text-gray-700 mt-2">
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <!-- Changes the milestone card colors with the selected theme. -->
+    <p class="text-3xl font-semibold text-gray-900 dark:text-white"><%= @milestones_awaiting_review %></p>
+    <!-- Displays how many completed milestones are ready for review. -->
+    <p class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-300">
       Milestones Awaiting Review
     </p>
-    <p class="text-xs text-gray-500 mt-1">Needs action</p>
+    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Needs action</p>
   </div>
 
-  <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-    <p class="text-3xl font-semibold text-gray-900">12</p>
-    <p class="text-sm font-medium text-gray-700 mt-2">
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <!-- Changes the project card colors with the selected theme. -->
+    <p class="text-3xl font-semibold text-gray-900 dark:text-white"><%= @projects_awaiting_final_review %></p>
+    <!-- Displays how many completed projects are ready for final review. -->
+    <p class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-300">
       Projects Awaiting Final Review
     </p>
-    <p class="text-xs text-gray-500 mt-1">Needs action</p>
+    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Needs action</p>
   </div>
 
-  <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-    <p class="text-3xl font-semibold text-gray-900">48</p>
-    <p class="text-sm font-medium text-gray-700 mt-2">
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <!-- Changes the applications card colors with the selected theme. -->
+    <p class="text-3xl font-semibold text-gray-900 dark:text-white"><%= @applications_awaiting_review %></p>
+    <!-- Displays how many regular-user applications await review. -->
+    <p class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-300">
       Applications Awaiting Review
     </p>
-    <p class="text-xs text-gray-500 mt-1">Needs action</p>
+    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Needs action</p>
   </div>
 
 </div>
 
-<div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+<div class="rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+  <!-- Changes the recent-submissions panel with the selected theme. -->
 
-  <div class="px-6 py-4 border-b border-gray-200">
-    <h2 class="font-semibold text-gray-900">Recent Submissions</h2>
-    <p class="text-sm text-gray-500">
+  <div class="border-b border-gray-200 px-6 py-4 dark:border-gray-800">
+    <!-- Separates the recent-submissions heading from its rows. -->
+    <h2 class="font-semibold text-gray-900 dark:text-white">Recent Submissions</h2>
+    <!-- Keeps the panel title readable in both themes. -->
+    <p class="text-sm text-gray-500 dark:text-gray-400">
       Latest milestones, final projects, and program applications
     </p>
   </div>
 
-  <div class="divide-y divide-gray-200">
+  <div class="divide-y divide-gray-200 dark:divide-gray-800">
+    <!-- Changes row separators with the selected theme. -->
 
     <div class="flex items-center justify-between px-6 py-4">
       <div class="flex items-start gap-3">
-        <span class="inline-flex items-center bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-1 rounded-md">
+        <span class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
           Milestone
         </span>
         <div>
-          <p class="font-medium text-gray-900">Module 3 — Data Modeling</p>
-          <p class="text-sm text-gray-500">Amelia Carter</p>
+          <p class="font-medium text-gray-900 dark:text-white">Module 3 — Data Modeling</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Amelia Carter</p>
         </div>
       </div>
       <div class="flex items-center gap-4">
@@ -70,12 +85,12 @@
 
     <div class="flex items-center justify-between px-6 py-4">
       <div class="flex items-start gap-3">
-        <span class="inline-flex items-center bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-1 rounded-md">
+        <span class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
           Final Project
         </span>
         <div>
-          <p class="font-medium text-gray-900">Capstone — Inventory System</p>
-          <p class="text-sm text-gray-500">Noah Bennett</p>
+          <p class="font-medium text-gray-900 dark:text-white">Capstone — Inventory System</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Noah Bennett</p>
         </div>
       </div>
       <div class="flex items-center gap-4">
@@ -88,12 +103,12 @@
 
     <div class="flex items-center justify-between px-6 py-4">
       <div class="flex items-start gap-3">
-        <span class="inline-flex items-center bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-1 rounded-md">
+        <span class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
           Application
         </span>
         <div>
-          <p class="font-medium text-gray-900">Cohort 12 — Software Engineering</p>
-          <p class="text-sm text-gray-500">Priya Shah</p>
+          <p class="font-medium text-gray-900 dark:text-white">Cohort 12 — Software Engineering</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Priya Shah</p>
         </div>
       </div>
       <div class="flex items-center gap-4">
@@ -106,12 +121,12 @@
 
     <div class="flex items-center justify-between px-6 py-4">
       <div class="flex items-start gap-3">
-        <span class="inline-flex items-center bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-1 rounded-md">
+        <span class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
           Milestone
         </span>
         <div>
-          <p class="font-medium text-gray-900">Module 5 — API Design</p>
-          <p class="text-sm text-gray-500">Lucas Moreno</p>
+          <p class="font-medium text-gray-900 dark:text-white">Module 5 — API Design</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Lucas Moreno</p>
         </div>
       </div>
       <div class="flex items-center gap-4">
@@ -124,12 +139,12 @@
 
     <div class="flex items-center justify-between px-6 py-4">
       <div class="flex items-start gap-3">
-        <span class="inline-flex items-center bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-1 rounded-md">
+        <span class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
           Final Project
         </span>
         <div>
-          <p class="font-medium text-gray-900">Capstone — Booking Platform</p>
-          <p class="text-sm text-gray-500">Ethan Walker</p>
+          <p class="font-medium text-gray-900 dark:text-white">Capstone — Booking Platform</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Ethan Walker</p>
         </div>
       </div>
       <div class="flex items-center gap-4">

@@ -10,4 +10,7 @@
  */
 
 @import "tailwindcss";
+/* Loads Tailwind's utility classes for the user-facing layout. */
 
+@custom-variant dark (&:where(.dark, .dark *));
+/* Makes dark: classes respond to the saved dark class on the page. */

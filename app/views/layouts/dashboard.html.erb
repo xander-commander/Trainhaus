@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html>
+<html data-controller="theme">
+<!-- Connects the complete user layout to the saved theme controller. -->
 <head>
   <title>App Name - Dashboard</title>
 
@@ -10,10 +11,12 @@
   <%= javascript_importmap_tags %>
 </head>
 
-<body class="bg-white text-slate-900">
+<body class="bg-white text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+<!-- Gives user pages matching light and dark background colors. -->
 
   <!-- GLOBAL NAV -->
-  <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-2.5">
+  <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-2.5 dark:border-slate-800 dark:bg-slate-950">
+  <!-- Changes the user navigation colors with the selected theme. -->
 
     <!-- LEFT: Logo + App Name -->
     <div class="flex items-center gap-2">
@@ -35,38 +38,60 @@
     <div class="flex items-center gap-1">
 
       <%= link_to dashboard_path,
-        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium #{current_page?(dashboard_path) ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}" do %>
+        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium #{current_page?(dashboard_path) ? 'bg-slate-900 text-white dark:bg-slate-700' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}" do %>
+        <!-- Highlights the user dashboard link correctly in either theme. -->
         <span>Dashboard</span>
       <% end %>
 
       <%= link_to projects_path,
-        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium #{current_page?(projects_path) ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}" do %>
+        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium #{current_page?(projects_path) ? 'bg-slate-900 text-white dark:bg-slate-700' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}" do %>
+        <!-- Highlights the projects link correctly in either theme. -->
         <span>Projects</span>
       <% end %>
 
       <%= link_to assignments_path,
-        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium #{current_page?(assignments_path) ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}" do %>
+        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium #{current_page?(assignments_path) ? 'bg-slate-900 text-white dark:bg-slate-700' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}" do %>
+        <!-- Highlights the assignments link correctly in either theme. -->
         <span>Assignments</span>
       <% end %>
 
       <%= link_to "#",
-        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100" do %>
+        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" do %>
         <span>Profile</span>
       <% end %>
 
       <%= link_to "#",
-        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100" do %>
+        class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" do %>
         <span>Settings</span>
       <% end %>
 
     </div>
 
-    <!-- RIGHT: Logout -->
-    <%= link_to destroy_user_session_path,
-          data: { turbo_method: :delete },
-          class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100" do %>
-      <span>Logout</span>
-    <% end %>
+    <!-- RIGHT: Theme + Logout -->
+    <div class="flex items-center gap-2">
+    <!-- Keeps the theme and logout buttons together. -->
+
+      <button
+        type="button"
+        data-action="theme#toggle"
+        class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+      >
+        <!-- Switches between the saved light and dark themes. -->
+        <span data-theme-target="label">Dark mode</span>
+        <!-- Shows which theme the button will activate next. -->
+      </button>
+      <!-- Ends the user theme button. -->
+
+      <%= link_to destroy_user_session_path,
+            data: { turbo_method: :delete },
+            class: "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" do %>
+        <!-- Sends the signed-in user through the existing logout route. -->
+        <span>Logout</span>
+        <!-- Shows the logout button label. -->
+      <% end %>
+      <!-- Ends the logout link. -->
+    </div>
+    <!-- Ends the right-side navigation buttons. -->
 
   </header>
 
