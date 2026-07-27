@@ -1,7 +1,7 @@
 class Admin::AssignmentsController < Admin::BaseController
   layout "admin"
 
-  before_action :set_assignment, only: [:show, :edit, :update, :destroy]
+  before_action :set_assignment, only: [ :show, :edit, :update, :destroy ]
   # Loads the selected assignment before showing, editing, updating,
   # or deleting it.
 
